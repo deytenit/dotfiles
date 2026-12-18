@@ -1,0 +1,22 @@
+name: Personal Seafile
+category: System
+description: Personal Seafile mount through native launchd and systemd services
+platforms:
+  generic:
+    hooks:
+      pre:
+        - 'mkdir -p "$HOME/.config/rclone/conf.d"'
+  darwin:
+    link:
+      - [local.rclone.sf.plist, ~/Library/LaunchAgents/local.rclone.sf.plist]
+    hooks:
+      post:
+        - 'launchctl enable "gui/$(id -u)/local.rclone.sf"'
+        - 'if ! launchctl print "gui/$(id -u)/local.rclone.sf" >/dev/null 2>&1; then launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.rclone.sf.plist"; fi'
+  linux:
+    link:
+      - [rclone-sf.service, ~/.config/systemd/user/rclone-sf.service]
+    hooks:
+      post:
+        - 'systemctl --user daemon-reload'
+        - 'systemctl --user enable --now rclone-sf.service'

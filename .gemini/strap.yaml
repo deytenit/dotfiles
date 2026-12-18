@@ -1,0 +1,16 @@
+name: Gemini agents
+category: Agent Harness
+description: Antigravity and Gemini agent definitions
+platforms:
+  generic:
+    copy:
+      - [skills.manifest.json, ~/.gemini/config/skills.json]
+    link:
+      - [agent-roles/checker.md, ~/.gemini/config/agents/checker.md]
+      - [agent-roles/implementer.md, ~/.gemini/config/agents/implementer.md]
+      - [agent-roles/researcher.md, ~/.gemini/config/agents/researcher.md]
+      - [agent-roles/code-reviewer.md, ~/.gemini/config/agents/code-reviewer.md]
+      - [agent-roles/checker.md, ~/.gemini/agents/checker.md]
+      - [agent-roles/implementer.md, ~/.gemini/agents/implementer.md]
+      - [agent-roles/researcher.md, ~/.gemini/agents/researcher.md]
+      - [agent-roles/code-reviewer.md, ~/.gemini/agents/code-reviewer.md]

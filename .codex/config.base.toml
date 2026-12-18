@@ -1,0 +1,233 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+service_tier = "default"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[tui]
+theme = "coldark-dark"
+status_line = ["model-with-reasoning", "project-name", "context-remaining", "total-input-tokens", "total-output-tokens", "five-hour-limit", "weekly-limit"]
+notifications = ["agent-turn-complete", "approval-requested"]
+notification_method = "auto"
+
+[desktop]
+followUpQueueMode = "steer"
+conversationDetailMode = "STEPS_COMMANDS"
+ambient-suggestions-enabled = false
+
+[features]
+apps = false
+worktrees = false
+
+[mcp_servers.joplin]
+command = "/bin/sh"
+args = ["-c", 'exec "$HOME/.local/share/joplin-agent/runtime/bin/python" -I "$HOME/.local/share/joplin-agent/app/agent.py" serve']
+enabled = true
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+[plugins."codex-app-tools@openai-bundled".mcp_servers.codex_app]
+enabled = false
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+[plugins."unified-computer-use@openai-bundled".mcp_servers.cua_repl]
+enabled = false
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."code-review@openai-bundled"]
+enabled = true
+[plugins."code-review@openai-bundled".mcp_servers.code-review]
+enabled = false
+
+[[skills.config]]
+name = "review-agent"
+enabled = false
+
+[[skills.config]]
+name = "skill-creator"
+enabled = false
+
+[[skills.config]]
+name = "skill-installer"
+enabled = false
+
+[[skills.config]]
+name = "documents:documents"
+enabled = false
+
+[[skills.config]]
+name = "imagegen"
+enabled = false
+
+[[skills.config]]
+name = "openai-docs"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-analytics-dashboard"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-business-review"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-design-report"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-experiment-analysis"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-financial-budget"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-investment-committee-memo"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-legal-memorandum"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-market-trends-report"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-minimal-letterhead"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-operating-calendar"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-operating-review"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-project-kickoff"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-project-tracker"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-sales-pipeline"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-simple-dark-mode"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-simple-light-mode"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-strategy-memorandum"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-system-design"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-team-alignment"
+enabled = false
+
+[[skills.config]]
+name = "openai-templates:artifact-template-three-statement-forecast"
+enabled = false
+
+[[skills.config]]
+name = "pages:maintain-space"
+enabled = false
+
+[[skills.config]]
+name = "pages:manage-schedules"
+enabled = false
+
+[[skills.config]]
+name = "pages:organize-space"
+enabled = false
+
+[[skills.config]]
+name = "pages:write-page"
+enabled = false
+
+[[skills.config]]
+name = "pdf:pdf"
+enabled = false
+
+[[skills.config]]
+name = "plugin-management:plugin-management"
+enabled = false
+
+[[skills.config]]
+name = "presentations:Presentations"
+enabled = false
+
+[[skills.config]]
+name = "sites:sites"
+enabled = false
+
+[[skills.config]]
+name = "sites:sites-remix"
+enabled = false
+
+[[skills.config]]
+name = "spreadsheets:Spreadsheets"
+enabled = false
+
+[[skills.config]]
+name = "spreadsheets:excel-live-control"
+enabled = false
+
+[[skills.config]]
+name = "template-creator:template-creator"
+enabled = false
+
+[[skills.config]]
+name = "visualize:visualize"
+enabled = false
+
+[[skills.config]]
+name = "work-pets:create-pet"
+enabled = false
+
+[[skills.config]]
+name = "work-pets:pets"
+enabled = false
+
+[[skills.config]]
+name = "work-pets:update-pet"
+enabled = false

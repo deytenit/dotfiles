@@ -1,0 +1,10 @@
+name: Deytefiles command
+category: CLI
+description: Bootstrap and helper commands
+platforms:
+  generic:
+    link:
+      - copy
+      - paste
+      - git-semantic
+      - deytefiles

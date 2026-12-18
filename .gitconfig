@@ -1,0 +1,27 @@
+[core]
+  editor = nvim
+  ignorecase = false
+[user]
+  name = Vladimir Eremin
+  email = personal@ermnvldmr.com
+  signingkey = A823B39D0A24B37E
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+[commit]
+  gpgsign = true
+[init]
+  defaultBranch = main
+[include]
+  path = ~/.gitconfig.local
+[credential "https://github.com"]
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = !/usr/bin/gh auth git-credential
+[credential]
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
+[credential "https://dev.azure.com"]
+	useHttpPath = true

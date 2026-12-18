@@ -1,0 +1,21 @@
+[Unit]
+Description=Personal Seafile via rclone
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin"
+ExecCondition=/usr/bin/env test -f "%h/.config/rclone/conf.d/sf.conf"
+ExecStartPre=/usr/bin/env mkdir -p "%h/Seafile"
+ExecStart=/usr/bin/env rclone mount sf: "%h/Seafile" \
+    --config "%h/.config/rclone/conf.d/sf.conf" \
+    --cache-dir "%h/.cache/rclone-personal-seafile" \
+    --vfs-cache-mode full \
+    --vfs-cache-max-size 10G
+Restart=always
+RestartSec=30
+TimeoutStopSec=120
+UMask=0077
+
+[Install]
+WantedBy=default.target

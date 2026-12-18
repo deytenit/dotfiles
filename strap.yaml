@@ -1,0 +1,7 @@
+name: Git configuration
+category: System
+description: Git identity and aliases
+platforms:
+  generic:
+    link:
+      - .gitconfig

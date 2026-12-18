@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.rclone.sf</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>[ -f "$HOME/.config/rclone/conf.d/sf.conf" ] || exit 0
+mkdir -p "$HOME/Seafile" "$HOME/Library/Logs" &amp;&amp; exec rclone mount sf: "$HOME/Seafile" --config "$HOME/.config/rclone/conf.d/sf.conf" --cache-dir "$HOME/Library/Caches/rclone-personal-seafile" --vfs-cache-mode full --vfs-cache-max-size 10G &gt;&gt; "$HOME/Library/Logs/rclone-personal-seafile.log" 2&gt;&amp;1</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ExitTimeOut</key>
+	<integer>120</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+</dict>
+</plist>

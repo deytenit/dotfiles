@@ -1,0 +1,7 @@
+name: OpenCode
+category: Agent Harness
+description: OpenCode application settings
+platforms:
+  generic:
+    link:
+      - opencode.jsonc
