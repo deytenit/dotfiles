@@ -2,7 +2,8 @@
 name: ru-text
 description: >
   Russian text quality. Triggers: вычитай, проверь текст, поправь, отредактируй,
-  причеши, ru-text. Typography silently on any Russian output; deeper editing on
+  причеши, вычитка, типографика, очистка от нейрослопа, редактура, UX-тексты, деловая переписка,
+  ru-text. Typography silently on any Russian output; deeper editing on
   request. Info-style, editorial, UX writing, business correspondence, AI-text cleanup.
 metadata:
   openclaw:

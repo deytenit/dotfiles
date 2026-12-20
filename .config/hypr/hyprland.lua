@@ -31,6 +31,7 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
 hl.env("GDK_BACKEND", "wayland")
+hl.env("TERMINAL", "ghostty")
 hl.env("XDG_DATA_HOME", os.getenv("HOME") .. "/.local/share")
 
 -------------------
@@ -38,7 +39,8 @@ hl.env("XDG_DATA_HOME", os.getenv("HOME") .. "/.local/share")
 -------------------
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP TERMINAL")
+    hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
     hl.exec_cmd("hypridle & hyprpaper & dunst & /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/waybar.sh")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/wallpaper-power-monitor.sh")
@@ -177,7 +179,7 @@ hl.window_rule({
 ---------------------
 local mainMod    = "SUPER"
 local terminal   = "ghostty"
-local browser    = "librewolf"
+local browser    = "firefox-beta"
 local explorer   = "nautilus"
 local launcher   = "sh " .. os.getenv("HOME") .. "/.config/rofi/bin/launcher"
 local powermenu  = "sh " .. os.getenv("HOME") .. "/.config/rofi/bin/powermenu"

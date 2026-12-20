@@ -5,6 +5,9 @@ set -gx GPG_TTY $(tty)
 if type -q nvim
   set -gx EDITOR nvim
 end
+if type -q ghostty
+  set -gx TERMINAL ghostty
+end
 
 set -gx AGY_CLI_DISABLE_AUTO_UPDATE true
 
