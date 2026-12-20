@@ -1,0 +1,498 @@
+@import url("./.theme.css");
+
+/* @ermnvldmr/ui Rainby Design System for SwayNC
+ * - Canvas: neutral-25 (#FAFAFA) / neutral-975 (#141414)
+ * - Containers: neutral-50 (#F6F6F6) / neutral-950 (#262626) + 1px outline/35% hairlines
+ * - Radii: --rb-radius-md (6px) for controls & cards, full (999px) for switches
+ * - Semantics: Primary=Cyan, Secondary=Green, Tertiary=Violet, Error=Red
+ * - Typography: Editorial Serif display header + Humanist Sans UI labels
+ */
+
+:root {
+  --noti-bg-focus: transparent;
+  --mpris-album-art-overlay: transparent;
+  --mpris-album-art-shadow: none;
+  --mpris-button-hover: transparent;
+  --border-radius: 6px;
+}
+
+* {
+  font-family: "Lato", "NotoSans Nerd Font Propo", "NotoSans Nerd Font", sans-serif;
+  font-size: 13px;
+  color: @text;
+  outline: none;
+  box-shadow: none;
+}
+
+.blank-window,
+.floating-notifications {
+  background: transparent;
+}
+
+/* Outer editorial paper sheet */
+.control-center {
+  background: @cc-bg;
+  border: 1px solid @rb-outline;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: none;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list-placeholder {
+  opacity: 0.6;
+  color: @rb-muted-text;
+  font-size: 13px;
+}
+
+/* Editorial Header (rb-text-headline serif + ghost/error button) */
+.widget-title {
+  margin: 0 0 12px 0;
+  padding: 0 2px 10px 2px;
+  border-bottom: 1px solid @rb-outline;
+  border-radius: 0;
+  background: transparent;
+}
+
+.widget-title > label {
+  font-family: "EB Garamond", "Liberation Serif", serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: @text;
+}
+
+.widget-title > button {
+  font-size: 12px;
+  font-weight: 600;
+  color: @rb-muted-text;
+  background: transparent;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  padding: 4px 10px;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.widget-title > button:hover {
+  background: @rb-error;
+  color: @rb-error-text;
+  border-color: @rb-error;
+}
+
+/* Do Not Disturb — modeled on @ermnvldmr/ui Switch (solid, primary=cyan) */
+.widget-dnd {
+  margin: 0 0 10px 0;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: @text;
+}
+
+.widget-dnd > switch {
+  border-radius: 999px;
+  background: @rb-muted;
+  border: none;
+  min-width: 42px;
+  min-height: 22px;
+  transition: background 200ms ease;
+}
+
+.widget-dnd > switch:checked {
+  background: @rb-primary;
+}
+
+.widget-dnd > switch slider {
+  background: @text;
+  border: none;
+  border-radius: 999px;
+  margin: 3px;
+  min-width: 16px;
+  min-height: 16px;
+  transition: background 200ms ease;
+}
+
+.widget-dnd > switch:checked slider {
+  background: @rb-primary-text;
+}
+
+/* MPRIS media card — clean container + 1px hairline, zero dark overlay/shadow */
+.widget-mpris {
+  margin: 0 0 10px 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.widget-mpris .widget-mpris-player {
+  margin: 0;
+  padding: 0;
+  background: @rb-container;
+  background-image: none;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-background {
+  opacity: 0;
+  filter: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 10px 12px;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-album-art {
+  border-radius: 6px;
+  box-shadow: none;
+  margin-right: 12px;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title {
+  font-family: "EB Garamond", "Liberation Serif", serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: @text;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle {
+  font-weight: 500;
+  font-size: 12px;
+  color: @rb-muted-text;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button,
+.widget-mpris > box > button {
+  color: @text;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin: 2px;
+  box-shadow: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.widget-mpris .widget-mpris-player .mpris-overlay > box > button:hover,
+.widget-mpris > box > button:hover {
+  background: @rb-primary;
+  color: @rb-primary-text;
+}
+
+/* Volume & Backlight — restrained hairline rows with Cyan primary track */
+.widget-volume,
+.widget-backlight {
+  margin: 0 0 8px 0;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.widget-volume > box > label,
+.widget-backlight > label {
+  font-size: 15px;
+  color: @rb-primary-accent;
+  margin-right: 10px;
+}
+
+.widget-volume > box > button {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: @rb-muted-text;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.widget-volume > box > button:hover {
+  background: @rb-container;
+  color: @text;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  min-height: 4px;
+  border-radius: 999px;
+  background: @rb-muted;
+  border: none;
+}
+
+.widget-volume scale highlight,
+.widget-backlight scale highlight {
+  border-radius: 999px;
+  background: @rb-primary-accent;
+  border: none;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 999px;
+  background: @rb-primary-text;
+  border: 2px solid @rb-primary;
+  box-shadow: none;
+}
+
+.per-app-volume {
+  background: @rb-container;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-top: 6px;
+}
+
+/* Quick Action Grid — @ermnvldmr/ui Button (rounded-md 6px, solid semantic hovers) */
+.widget-buttons-grid {
+  margin: 4px 0 12px 0;
+  padding: 0 0 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid @rb-outline;
+  border-radius: 0;
+}
+
+.widget-buttons-grid > flowbox,
+.widget-buttons-grid > flowbox > flowboxchild {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  margin: 4px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 15px;
+  color: @text;
+  background: @rb-container;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  box-shadow: none;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* Official @ermnvldmr/ui semantic hover tokens: Tertiary(Violet), Primary(Cyan), Secondary(Green), Error(Red) */
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(1) > button:hover {
+  background: @rb-tertiary;
+  color: @rb-tertiary-text;
+  border-color: @rb-tertiary;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(2) > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(3) > button:hover {
+  background: @rb-primary;
+  color: @rb-primary-text;
+  border-color: @rb-primary;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(4) > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(5) > button:hover {
+  background: @rb-secondary;
+  color: @rb-secondary-text;
+  border-color: @rb-secondary;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(6) > button:hover {
+  background: @rb-error;
+  color: @rb-error-text;
+  border-color: @rb-error;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: @rb-primary;
+  color: @rb-primary-text;
+  border-color: @rb-primary;
+}
+
+/* Notification Groups & Cards — clean hairline containers, zero dark focus boxes */
+.notification-group,
+.notification-group:focus,
+.notification-group:hover,
+.notification-group.low,
+.notification-group.normal,
+.notification-group.critical {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.notification-group .notification-group-headers {
+  color: @rb-muted-text;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 2px 6px 2px;
+  margin: 0;
+  background: transparent;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+  margin-right: 6px;
+}
+
+.notification-group .notification-group-buttons {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.notification-group .notification-group-collapse-button,
+.notification-group .notification-group-close-all-button {
+  background: transparent;
+  color: @rb-muted-text;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 7px;
+  margin-left: 4px;
+  box-shadow: none;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.notification-group .notification-group-collapse-button:hover {
+  background: @rb-primary;
+  color: @rb-primary-text;
+  border-color: @rb-primary;
+}
+
+.notification-group .notification-group-close-all-button:hover {
+  background: @rb-error;
+  color: @rb-error-text;
+  border-color: @rb-error;
+}
+
+.notification-row,
+.notification-row:focus,
+.notification-row:hover {
+  background: transparent;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  margin: 3px 0;
+  padding: 0;
+}
+
+.notification-row .notification-background {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification {
+  background: @rb-container;
+  border: 1px solid @rb-outline;
+  border-radius: 6px;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.notification-row .notification-background .notification:hover,
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background: @noti-bg-hover;
+}
+
+.notification-row .notification-background .notification.critical {
+  background: @rb-error;
+  border-color: @rb-error-accent;
+}
+
+.notification-row .notification-background .notification.critical .summary,
+.notification-row .notification-background .notification.critical .body,
+.notification-row .notification-background .notification.critical .time {
+  color: @rb-error-text;
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: @cc-bg;
+  margin: 6px 8px;
+}
+
+.notification-content {
+  padding: 10px 12px;
+  background: transparent;
+}
+
+.summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: @text;
+}
+
+.time {
+  font-size: 11px;
+  font-weight: 500;
+  color: @rb-muted-text;
+  margin-right: 18px;
+}
+
+.body {
+  font-size: 12px;
+  color: @rb-muted-text;
+  margin-top: 2px;
+}
+
+.image {
+  border-radius: 6px;
+  margin-right: 10px;
+}
+
+.close-button {
+  background: transparent;
+  color: @rb-muted-text;
+  border: none;
+  border-radius: 6px;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 6px;
+  padding: 0;
+  box-shadow: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.close-button:hover {
+  background: @rb-error;
+  color: @rb-error-text;
+}
+
+.notification-default-action {
+  background: transparent;
+  border-radius: 6px;
+  border: none;
+  box-shadow: none;
+  color: @text;
+}
+
+.notification-action > button {
+  margin: 0 6px 8px 6px;
+  padding: 5px 10px;
+  background: @rb-primary;
+  color: @rb-primary-text;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.notification-action > button:hover {
+  background: @rb-primary-accent;
+  color: @base;
+}

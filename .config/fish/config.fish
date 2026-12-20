@@ -35,6 +35,19 @@ if not contains $HOME/.local/bin $PATH
 end
 # local end
 
+if status is-interactive
+  if type -q zoxide
+    zoxide init fish | source
+  end
+
+  if type -q atuin
+    atuin init fish --disable-up-arrow | source
+  end
+
+  bind ctrl-backspace backward-kill-word
+  bind alt-e edit_command_buffer
+end
+
 if test -f $HOME/.config/fish/.config.local.fish
   source $HOME/.config/fish/.config.local.fish
 end

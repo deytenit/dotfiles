@@ -1,7 +1,11 @@
 name: Dunst
 category: Desktop
-description: Desktop notifications
+description: Desktop notifications (Rainby fallback)
 platforms:
   linux:
     link:
       - dunstrc
+      - [../../themes/rainby/powering/dunst/rainby-dark.conf, ~/.config/dunst/rainby-dark.conf]
+      - [../../themes/rainby/powering/dunst/rainby-light.conf, ~/.config/dunst/rainby-light.conf]
+    copy:
+      - [../../themes/rainby/powering/dunst/rainby-dark.conf, ~/.config/dunst/dunstrc.d/90-theme.conf]

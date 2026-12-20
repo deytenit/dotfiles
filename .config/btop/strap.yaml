@@ -1,0 +1,10 @@
+name: Btop++
+category: Terminal
+description: System resource monitor and Rainby themes
+platforms:
+  generic:
+    link:
+      - [../../themes/rainby/powering/btop/rainby-dark.theme, ~/.config/btop/themes/rainby-dark.theme]
+      - [../../themes/rainby/powering/btop/rainby-light.theme, ~/.config/btop/themes/rainby-light.theme]
+    copy:
+      - [btop.conf, ~/.config/btop/btop.conf]

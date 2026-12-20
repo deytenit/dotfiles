@@ -1,0 +1,8 @@
+name: Vesktop
+category: Desktop
+description: Discord client Rainby themes
+platforms:
+  linux:
+    link:
+      - [../../themes/rainby/powering/vesktop/rainby-dark.theme.css, ~/.config/vesktop/themes/rainby-dark.theme.css]
+      - [../../themes/rainby/powering/vesktop/rainby-light.theme.css, ~/.config/vesktop/themes/rainby-light.theme.css]

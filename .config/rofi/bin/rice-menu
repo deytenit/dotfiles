@@ -1,0 +1,167 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+theme_dir="$HOME/.config/rofi/config"
+wallpaper_script="$HOME/.config/hypr/scripts/wallpaper-engine-switcher.sh"
+waybar_script="$HOME/.config/hypr/scripts/waybar.sh"
+wobble_cache="${XDG_CACHE_HOME:-$HOME/.cache}/rainby-wobble-enabled"
+
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "$@"
+    fi
+}
+
+get_theme_mode() {
+    local mode=""
+    if command -v darkman >/dev/null 2>&1; then
+        mode="$(darkman get 2>/dev/null || true)"
+    fi
+    if [[ "$mode" != "dark" && "$mode" != "light" && -f "$HOME/.cache/hypr_wallpaper_mode" ]]; then
+        mode="$(< "$HOME/.cache/hypr_wallpaper_mode")"
+    fi
+    if [[ "$mode" != "dark" && "$mode" != "light" && -f "$theme_dir/.theme.rasi" ]]; then
+        if grep -q 'light\.rasi' "$theme_dir/.theme.rasi"; then
+            mode="light"
+        else
+            mode="dark"
+        fi
+    fi
+    if [[ "$mode" != "dark" && "$mode" != "light" ]]; then
+        mode="dark"
+    fi
+    printf '%s' "$mode"
+}
+
+get_hypr_bool_option() {
+    local opt="$1"
+    local val=""
+    if command -v hyprctl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+        val="$(hyprctl getoption "$opt" -j 2>/dev/null | jq -r '.int // empty' 2>/dev/null || true)"
+    fi
+    if [[ "$val" == "1" ]]; then
+        printf 'on'
+    elif [[ "$val" == "0" ]]; then
+        printf 'off'
+    else
+        printf 'unknown'
+    fi
+}
+
+get_wobble_state() {
+    local state
+    state="$(get_hypr_bool_option "decoration:wobble:enabled")"
+    if [[ "$state" == "unknown" && -f "$wobble_cache" ]]; then
+        state="$(< "$wobble_cache")"
+    fi
+    if [[ "$state" != "on" && "$state" != "off" ]]; then
+        state="off"
+    fi
+    printf '%s' "$state"
+}
+
+get_blur_state() {
+    local state
+    state="$(get_hypr_bool_option "decoration:blur:enabled")"
+    if [[ "$state" != "on" && "$state" != "off" ]]; then
+        state="on"
+    fi
+    printf '%s' "$state"
+}
+
+get_sunset_state() {
+    if pgrep -x hyprsunset >/dev/null 2>&1; then
+        printf 'on'
+    else
+        printf 'off'
+    fi
+}
+
+mode="$(get_theme_mode)"
+wobble_state="$(get_wobble_state)"
+blur_state="$(get_blur_state)"
+sunset_state="$(get_sunset_state)"
+
+chosen="$(
+    printf '%s\n' \
+        "󰔎  Toggle Dark / Light Mode  [${mode}]" \
+        "󰸉  Refresh Wallpaper  [${mode}]" \
+        "󰘚  Toggle Hyprland Wobble  [${wobble_state}]" \
+        "󰂵  Toggle Hyprland Blur  [${blur_state}]" \
+        "󰖨  Toggle Blue-Light Filter  [${sunset_state}]" \
+        "󰑓  Reload Waybar & Hyprland" |
+        rofi \
+            -dmenu \
+            -i \
+            -format i \
+            -selected-row 0 \
+            -p "󰏘  Rainby" \
+            -mesg "mode: ${mode}  •  blur: ${blur_state}  •  sunset: ${sunset_state}" \
+            -theme "$theme_dir/rice-menu.rasi" || true
+)"
+
+case "$chosen" in
+    0)
+        if command -v darkman >/dev/null 2>&1; then
+            darkman toggle
+        else
+            notify -u normal "Rainby" "darkman is not installed"
+        fi
+        ;;
+    1)
+        if [[ -x "$wallpaper_script" ]]; then
+            setsid -f "$wallpaper_script" "$mode" >/dev/null 2>&1 </dev/null
+            notify "Rainby" "Refreshing ${mode} wallpaper..."
+        elif [[ -f "$wallpaper_script" ]]; then
+            setsid -f bash "$wallpaper_script" "$mode" >/dev/null 2>&1 </dev/null
+            notify "Rainby" "Refreshing ${mode} wallpaper..."
+        else
+            notify -u normal "Rainby" "Wallpaper switcher script not found"
+        fi
+        ;;
+    2)
+        mkdir -p "$(dirname "$wobble_cache")"
+        if [[ "$wobble_state" == "on" ]]; then
+            hyprctl keyword decoration:wobble:enabled false >/dev/null 2>&1 || true
+            printf 'off' > "$wobble_cache"
+            notify "Rainby" "Hyprland wobble disabled"
+        else
+            hyprctl keyword decoration:wobble:enabled true >/dev/null 2>&1 || true
+            printf 'on' > "$wobble_cache"
+            notify "Rainby" "Hyprland wobble enabled"
+        fi
+        ;;
+    3)
+        if [[ "$blur_state" == "on" ]]; then
+            hyprctl keyword decoration:blur:enabled false >/dev/null 2>&1 || true
+            notify "Rainby" "Hyprland blur disabled"
+        else
+            hyprctl keyword decoration:blur:enabled true >/dev/null 2>&1 || true
+            notify "Rainby" "Hyprland blur enabled"
+        fi
+        ;;
+    4)
+        if [[ "$sunset_state" == "on" ]]; then
+            pkill -x hyprsunset || true
+            notify "Rainby" "Blue-light filter disabled"
+        elif command -v hyprsunset >/dev/null 2>&1; then
+            setsid -f hyprsunset -t 4000 >/dev/null 2>&1 </dev/null
+            notify "Rainby" "Blue-light filter enabled (4000K)"
+        else
+            notify -u normal "Rainby" "hyprsunset is not installed"
+        fi
+        ;;
+    5)
+        hyprctl reload >/dev/null 2>&1 || true
+        pkill -x waybar 2>/dev/null || true
+        sleep 0.25
+        if [[ -x "$waybar_script" ]]; then
+            setsid -f "$waybar_script" >/dev/null 2>&1 </dev/null
+        elif [[ -f "$waybar_script" ]]; then
+            setsid -f bash "$waybar_script" >/dev/null 2>&1 </dev/null
+        elif command -v waybar >/dev/null 2>&1; then
+            setsid -f waybar >/dev/null 2>&1 </dev/null
+        fi
+        notify "Rainby" "Reloaded Hyprland & Waybar"
+        ;;
+esac

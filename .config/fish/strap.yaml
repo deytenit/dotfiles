@@ -7,3 +7,6 @@ platforms:
       - config.fish
       - aliases.fish
       - functions.fish
+      - fish_plugins
+      - conf.d/rainby-colors.fish
+      - functions/y.fish

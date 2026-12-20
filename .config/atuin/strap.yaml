@@ -1,0 +1,7 @@
+name: Atuin
+category: Shell
+description: Local-first fuzzy shell history
+platforms:
+  generic:
+    link:
+      - config.toml

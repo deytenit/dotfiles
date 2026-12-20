@@ -1,0 +1,31 @@
+# Ergonomic keymap overrides for Yazi (preserves default bindings)
+
+[[mgr.prepend_keymap]]
+on   = ["e"]
+run  = 'shell --block -- ${EDITOR:-nvim} %s'
+desc = "Open selected files in Neovim"
+
+[[mgr.prepend_keymap]]
+on   = ["Y"]
+run  = 'shell -- printf "%s" %h | wl-copy'
+desc = "Copy hovered path to Wayland clipboard"
+
+[[mgr.prepend_keymap]]
+on   = ["T"]
+run  = 'shell --block -- "$SHELL"'
+desc = "Open interactive shell in current directory"
+
+[[mgr.prepend_keymap]]
+on   = ["<C-h>"]
+run  = "hidden toggle"
+desc = "Toggle hidden files"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "."]
+run  = "cd ~/.dotfiles"
+desc = "Go to dotfiles repository"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "p"]
+run  = "cd ~/Pictures"
+desc = "Go to Pictures"

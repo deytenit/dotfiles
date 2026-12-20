@@ -1,24 +1,80 @@
-@import ".theme.rasi"
-@import "font.rasi"
+/* Rainby 2-Button Confirmation Dialog */
+@import "./shared.rasi"
 
-* {
-    background-color:       @BG;
-    text-color:             @FG;
+configuration {
+    show-icons:                  false;
 }
 
 window {
-    width:      	        200px;
-    padding:                20px;
-    border:		            0px 0px 2px 0px;
-    border-radius:          8px;
-    border-color:           @BDR;
-    location:               0;
-    x-offset:               0;
-    y-offset:               -4%;
+    width:                       360px;
 }
 
-entry {
-    expand: 		        true;
-    width: 		            150px;
-    text-color:		        @BDR;
+mainbox {
+    spacing:                     14px;
+    padding:                     18px;
+    children:                    [ "message", "listview" ];
+}
+
+message {
+    padding:                     12px 14px;
+    border:                      1px solid;
+    border-radius:               10px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+}
+
+textbox {
+    font:                        "NotoSans Nerd Font SemiBold 11";
+    horizontal-align:            0.5;
+    vertical-align:              0.5;
+}
+
+listview {
+    columns:                     2;
+    lines:                       1;
+    fixed-columns:               true;
+    fixed-height:                true;
+    spacing:                     12px;
+}
+
+element {
+    padding:                     12px 14px;
+    border:                      1px solid;
+    border-radius:               10px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            @surface;
+    border-color:                @border;
+    text-color:                  @fg;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:            @surface;
+    border-color:                @border;
+    text-color:                  @urgent;
+}
+
+element selected.normal {
+    background-color:            @accent;
+    border-color:                @accent;
+    text-color:                  @accent-fg;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    border-color:                @urgent;
+    text-color:                  @accent-fg;
+}
+
+element-text {
+    font:                        "NotoSans Nerd Font SemiBold 11";
+    horizontal-align:            0.5;
+    vertical-align:              0.5;
 }

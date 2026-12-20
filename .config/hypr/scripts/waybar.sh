@@ -107,9 +107,9 @@ launch_blueman_applet() {
     fi
 }
 
-# Launch applets in the background (non-blocking)
-launch_nm_applet &
-launch_blueman_applet &
+# Wi-Fi and Bluetooth are now handled directly by Waybar's native network/bluetooth
+# modules (launching Impala & Bluetui), so nm-applet and blueman-applet are no longer
+# launched here (prevents duplicate tray icons).
 
 # --- Main waybar launch logic (unchanged) ---
 

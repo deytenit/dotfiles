@@ -8,3 +8,6 @@ platforms:
       - paste
       - git-semantic
       - deytefiles
+  linux:
+    link:
+      - rice-install-deps

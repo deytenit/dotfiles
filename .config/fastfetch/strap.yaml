@@ -1,0 +1,7 @@
+name: Fastfetch
+category: Terminal
+description: Compact Rainby system information layout
+platforms:
+  generic:
+    link:
+      - config.jsonc

@@ -1,0 +1,60 @@
+# Lazygit configuration — Rainby ANSI-adaptive theme
+# Uses terminal ANSI colors so it seamlessly adapts to both Rainby Dark and Rainby Light.
+
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  showBottomLine: true
+  showCommandLog: false
+  showFileTree: true
+  mouseEvents: true
+  scrollHeight: 2
+  scrollPastBottom: true
+  sidePanelWidth: 0.3333
+  expandFocusedSidePanel: false
+  theme:
+    activeBorderColor:
+      - blue
+      - bold
+    inactiveBorderColor:
+      - default
+    searchingActiveBorderColor:
+      - cyan
+      - bold
+    optionsTextColor:
+      - blue
+    selectedLineBgColor:
+      - reverse
+    inactiveViewSelectedLineBgColor:
+      - reverse
+    cherryPickedCommitFgColor:
+      - blue
+    cherryPickedCommitBgColor:
+      - cyan
+    markedBaseCommitFgColor:
+      - blue
+    markedBaseCommitBgColor:
+      - yellow
+    unstagedChangesColor:
+      - red
+    defaultFgColor:
+      - default
+
+git:
+  autoFetch: true
+  autoRefresh: true
+  commit:
+    signOff: false
+
+os:
+  editPreset: nvim
+
+refresher:
+  refreshInterval: 10
+  fetchInterval: 60
+
+update:
+  method: never
+
+confirmOnQuit: false
+disableStartupPopups: true

@@ -1,0 +1,60 @@
+@import url("./.theme.css");
+
+window#osd {
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+window#osd #container {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid @osd-border;
+  background: @osd-bg;
+}
+
+window#osd image,
+window#osd label {
+  color: @osd-fg;
+  font-family: "NotoSans Nerd Font Propo", "NotoSans Nerd Font", sans-serif;
+  font-weight: 600;
+}
+
+window#osd image {
+  -gtk-icon-transform: scale(0.95);
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  color: @osd-muted;
+  opacity: 0.55;
+}
+
+window#osd progressbar {
+  min-height: 8px;
+  min-width: 160px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: @osd-track;
+}
+
+window#osd progress {
+  min-height: inherit;
+  border-radius: inherit;
+  border: none;
+  background: linear-gradient(90deg, @osd-progress, @osd-progress-end);
+}
+
+window#osd progressbar:disabled progress {
+  background: @osd-urgent;
+}

@@ -1,0 +1,13 @@
+name: Qt6ct
+category: Desktop
+description: Qt6 appearance configuration and Rainby color schemes
+platforms:
+  linux:
+    link:
+      - [../../themes/rainby/powering/qt6ct/rainby-dark.conf, ~/.config/qt6ct/colors/rainby-dark.conf]
+      - [../../themes/rainby/powering/qt6ct/rainby-light.conf, ~/.config/qt6ct/colors/rainby-light.conf]
+    copy:
+      - [qt6ct.conf, ~/.config/qt6ct/qt6ct.conf]
+    hooks:
+      post:
+        - 'if [ -f "$HOME/.config/qt6ct/qt6ct.conf" ]; then sed -i "s|^color_scheme_path=~/|color_scheme_path=$HOME/|" "$HOME/.config/qt6ct/qt6ct.conf"; fi'

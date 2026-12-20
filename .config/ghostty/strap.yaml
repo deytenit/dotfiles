@@ -5,5 +5,6 @@ platforms:
   generic:
     link:
       - config
+      - shaders
       - [../../themes/rainby/powering/ghostty/rainby-dark, ~/.config/ghostty/themes/rainby-dark]
       - [../../themes/rainby/powering/ghostty/rainby-light, ~/.config/ghostty/themes/rainby-light]

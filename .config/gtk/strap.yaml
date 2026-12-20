@@ -1,0 +1,10 @@
+name: GTK Rainby Theme
+category: Desktop
+description: Rainby light and dark CSS overrides for GTK3 (adw-gtk3) and GTK4 (libadwaita)
+platforms:
+  linux:
+    link:
+      - [../../themes/rainby/powering/gtk/rainby-dark.css, ~/.config/gtk-3.0/rainby-dark.css]
+      - [../../themes/rainby/powering/gtk/rainby-light.css, ~/.config/gtk-3.0/rainby-light.css]
+      - [../../themes/rainby/powering/gtk/rainby-dark.css, ~/.config/gtk-4.0/rainby-dark.css]
+      - [../../themes/rainby/powering/gtk/rainby-light.css, ~/.config/gtk-4.0/rainby-light.css]

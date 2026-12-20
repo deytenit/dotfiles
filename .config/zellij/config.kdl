@@ -35,6 +35,7 @@ keybinds clear-defaults=true {
         bind "w" { ToggleFloatingPanes; SwitchToMode "Normal"; }
         bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "Normal"; }
         bind "c" { SwitchToMode "RenamePane"; PaneNameInput 0;}
+        bind "i" { TogglePanePinned; SwitchToMode "Normal"; }
     }
     move {
         bind "Alt m" { SwitchToMode "Normal"; }
@@ -188,6 +189,7 @@ simplified_ui false
 // default_cwd ""
 pane_frames false
 auto_layout true
+stacked_resize true
 session_serialization true
 serialize_pane_viewport false
 scrollback_lines_to_serialize 10000
@@ -224,7 +226,3 @@ ui {
 
 theme_dark "rainby-dark"
 theme_light "rainby-light"
-
-// BEGIN_ZELLIJ_THEME
-theme "rainby-light"
-// END_ZELLIJ_THEME

@@ -1,0 +1,5 @@
+# Auto-switches Rainby Dark / Light flavors following terminal polarity (Ghostty / Darkman)
+
+[flavor]
+dark  = "rainby-dark"
+light = "rainby-light"

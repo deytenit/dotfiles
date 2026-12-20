@@ -4,6 +4,7 @@ description: Linux status bar and themes
 platforms:
   linux:
     link:
+      - menus
       - scripts
       - config.jsonc
       - [../../themes/rainby/powering/waybar/rainby-dark.css, ~/.config/waybar/dark.css]

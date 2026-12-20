@@ -1,0 +1,226 @@
+/* Rainby shared base for Rofi 2.0+ (Wayland-native) */
+@import "./.theme.rasi"
+@import "./font.rasi"
+
+configuration {
+    show-icons:                  true;
+    icon-theme:                  "Papirus";
+    hover-select:                true;
+    me-select-entry:             "";
+    me-accept-entry:             "MousePrimary";
+    click-to-exit:               true;
+    scroll-method:               0;
+    disable-history:             false;
+    display-drun:                "󰀻 Apps";
+    display-run:                 "󰆍 Run";
+    display-window:              "󱂬 Windows";
+    display-filebrowser:         "󰉋 Files";
+    drun-display-format:         "{name}";
+    window-format:               "{w} · {c} · {t}";
+}
+
+* {
+    background-color:            transparent;
+    text-color:                  @fg;
+    margin:                      0px;
+    padding:                     0px;
+    spacing:                     0px;
+}
+
+window {
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    enabled:                     true;
+    border:                      1px solid;
+    border-radius:               10px;
+    border-color:                @border;
+    background-color:            @bg;
+    cursor:                      "default";
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     12px;
+    padding:                     16px;
+    background-color:            transparent;
+    orientation:                 vertical;
+}
+
+inputbar {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     10px 14px;
+    border:                      1px solid;
+    border-radius:               6px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+    children:                    [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @accent-alt;
+    font:                        "NotoSans Nerd Font SemiBold 11";
+    vertical-align:              0.5;
+}
+
+textbox-prompt-colon {
+    enabled:                     false;
+}
+
+entry {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      text;
+    placeholder:                 "Search...";
+    placeholder-color:           @fg-muted;
+    vertical-align:              0.5;
+}
+
+message {
+    enabled:                     true;
+    padding:                     10px 14px;
+    border:                      1px solid;
+    border-radius:               6px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg-muted;
+}
+
+textbox {
+    background-color:            transparent;
+    text-color:                  inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+    highlight:                   none;
+}
+
+listview {
+    enabled:                     true;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                false;
+    fixed-columns:               true;
+    spacing:                     8px;
+    background-color:            transparent;
+    text-color:                  @fg;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    spacing:                     10px;
+    padding:                     9px 12px;
+    border:                      1px solid;
+    border-radius:               6px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            @surface;
+    text-color:                  @fg;
+    border-color:                @border;
+}
+
+element alternate.normal {
+    background-color:            @surface;
+    text-color:                  @fg;
+    border-color:                @border;
+}
+
+element normal.urgent {
+    background-color:            @surface;
+    text-color:                  @urgent;
+    border-color:                @urgent;
+}
+
+element alternate.urgent {
+    background-color:            @surface;
+    text-color:                  @urgent;
+    border-color:                @urgent;
+}
+
+element normal.active {
+    background-color:            @surface;
+    text-color:                  @active;
+    border-color:                @active;
+}
+
+element alternate.active {
+    background-color:            @surface;
+    text-color:                  @active;
+    border-color:                @active;
+}
+
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @accent-fg;
+    border-color:                @accent;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    text-color:                  @urgent-fg;
+    border-color:                @urgent;
+}
+
+element selected.active {
+    background-color:            @active;
+    text-color:                  @active-fg;
+    border-color:                @active;
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        24px;
+    cursor:                      inherit;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    highlight:                   inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+mode-switcher {
+    enabled:                     true;
+    expand:                      false;
+    spacing:                     6px;
+    padding:                     4px;
+    border:                      1px solid;
+    border-radius:               6px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+}
+
+button {
+    padding:                     7px 12px;
+    border-radius:               6px;
+    background-color:            transparent;
+    text-color:                  @fg-muted;
+    font:                        "NotoSans Nerd Font SemiBold 10";
+    cursor:                      pointer;
+    horizontal-align:            0.5;
+    vertical-align:              0.5;
+}
+
+button selected {
+    background-color:            @accent;
+    text-color:                  @accent-fg;
+}

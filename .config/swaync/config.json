@@ -1,0 +1,92 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-left": 0,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "notification-icon-size": 48,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 220,
+  "timeout": 8,
+  "timeout-low": 5,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "control-center-width": 380,
+  "notification-window-width": 380,
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+  "widgets": [
+    "title",
+    "dnd",
+    "mpris",
+    "volume",
+    "backlight",
+    "buttons-grid",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "mpris": {
+      "image-size": 64,
+      "image-radius": 8,
+      "blur": false
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": false
+    },
+    "backlight": {
+      "label": "󰃠"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰔎",
+          "command": "sh -c 'darkman toggle && pkill -RTMIN+9 waybar || true'"
+        },
+        {
+          "label": "󰤨",
+          "command": "sh -c 'swaync-client -cp; if command -v impala >/dev/null 2>&1; then ghostty --class=com.rainby.tui-float -e impala; elif command -v nmtui >/dev/null 2>&1; then ghostty --class=com.rainby.tui-float -e nmtui; fi'"
+        },
+        {
+          "label": "󰂯",
+          "command": "sh -c 'swaync-client -cp; if command -v bluetui >/dev/null 2>&1; then ghostty --class=com.rainby.tui-float -e bluetui; elif command -v bluetoothctl >/dev/null 2>&1; then ghostty --class=com.rainby.tui-float -e bluetoothctl; fi'"
+        },
+        {
+          "label": "󰕾",
+          "command": "sh -c 'swaync-client -cp; if command -v wiremix >/dev/null 2>&1; then ghostty --class=com.rainby.tui-float -e wiremix; elif command -v pavucontrol >/dev/null 2>&1; then pavucontrol; elif command -v pwvucontrol >/dev/null 2>&1; then pwvucontrol; fi'"
+        },
+        {
+          "label": "󰄀",
+          "command": "sh -c 'swaync-client -cp && sleep 0.2 && bash \"$HOME/.config/rofi/bin/screenshot\"'"
+        },
+        {
+          "label": "󰐥",
+          "command": "sh -c 'swaync-client -cp && bash \"$HOME/.config/rofi/bin/powermenu\"'"
+        }
+      ]
+    }
+  }
+}

@@ -27,6 +27,11 @@ assets/**
 !.config/fish/config.fish
 !.config/fish/functions.fish
 !.config/fish/aliases.fish
+!.config/fish/fish_plugins
+!.config/fish/conf.d/
+!.config/fish/conf.d/**
+!.config/fish/functions/
+!.config/fish/functions/**
 
 # Hyprland
 !.config/hypr
@@ -90,7 +95,9 @@ assets/**
 
 !.config/ghostty
 .config/ghostty/**
-!.config/ghostty/**/*
+!.config/ghostty/**
+!.config/gtk/
+!.config/gtk/**/*
 
 ## XDG desktop portal
 !.config/xdg-desktop-portal
@@ -142,8 +149,58 @@ assets/**
 !.codex/agents/
 !.codex/agents/**
 
+# Rainby Desktop & TUI Apps
+!.config/swaync
+.config/swaync/**
+!.config/swaync/**/*
+
+!.config/swayosd
+.config/swayosd/**
+!.config/swayosd/**/*
+
+!.config/satty
+.config/satty/**
+!.config/satty/**/*
+
+!.config/vicinae
+.config/vicinae/**
+!.config/vicinae/**/*
+
+!.config/yazi
+.config/yazi/**
+!.config/yazi/**/*
+
+!.config/btop
+.config/btop/**
+!.config/btop/**/*
+
+!.config/fastfetch
+.config/fastfetch/**
+!.config/fastfetch/**/*
+
+!.config/cava
+.config/cava/**
+!.config/cava/**/*
+
+!.config/lazygit
+.config/lazygit/**
+!.config/lazygit/**/*
+
+!.config/atuin
+.config/atuin/**
+!.config/atuin/**/*
+
+!.config/qt6ct
+.config/qt6ct/**
+!.config/qt6ct/**/*
+
+!.config/vesktop
+.config/vesktop/**
+!.config/vesktop/**/*
+
 # Still to ignore
 __pycache__
+.DS_Store
 
 # Rclone: в Git хранятся только службы, strap и инструкция.
 !.config/rclone/

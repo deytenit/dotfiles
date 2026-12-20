@@ -1,0 +1,7 @@
+name: Lazygit
+category: Terminal
+description: Terminal UI for git commands
+platforms:
+  generic:
+    link:
+      - config.yml

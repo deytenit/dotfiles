@@ -1,0 +1,31 @@
+# Atuin configuration — local-first fuzzy shell history
+
+auto_sync = false
+update_check = false
+style = "compact"
+inline_height = 18
+invert = false
+show_preview = true
+show_help = true
+show_tabs = true
+search_mode = "fuzzy"
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "directory"
+workspaces = false
+enter_accept = true
+exit_mode = "return-original"
+keymap_mode = "auto"
+secrets_filter = true
+history_filter = [
+  "^ls$",
+  "^ll$",
+  "^la$",
+  "^cd$",
+  "^pwd$",
+  "^clear$",
+  "^exit$",
+]
+
+[stats]
+common_prefix = ["sudo", "doas"]
+common_subcommands = ["git", "cargo", "npm", "pnpm", "docker", "kubectl", "systemctl", "pacman", "yay", "paru"]

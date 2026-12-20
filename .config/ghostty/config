@@ -1,6 +1,7 @@
 theme = light:rainby-light,dark:rainby-dark
 
-env = TERM=xterm-256color
+term = xterm-ghostty
+shell-integration-features = cursor,sudo,title,ssh-terminfo,ssh-env
 
 font-family = CaskaydiaMono Nerd Font
 font-size = 13
@@ -12,9 +13,15 @@ adjust-cell-height = 50%
 window-theme = system
 window-padding-x = 8
 window-padding-y = 8
+window-padding-balance = true
+mouse-hide-while-typing = true
+unfocused-split-opacity = 0.85
 
 background-opacity = 0.9
 background-blur = 20
+
+custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl
+custom-shader-animation = true
 
 macos-option-as-alt = true
 
@@ -22,5 +29,13 @@ clipboard-read = allow
 clipboard-write = allow
 clipboard-paste-protection = false
 
+keybind = ctrl+shift+p=toggle_command_palette
+
+command-palette-entry = title:"Jump to Previous Prompt",description:"Scroll to the previous shell prompt.",action:"jump_to_prompt:-1"
+command-palette-entry = title:"Jump to Next Prompt",description:"Scroll to the next shell prompt.",action:"jump_to_prompt:1"
+command-palette-entry = title:"Presentation Font Size (18pt)",description:"Increase font size to 18pt for screen sharing.",action:"set_font_size:18"
+command-palette-entry = title:"Compact Font Size (11pt)",description:"Decrease font size to 11pt for dense output.",action:"set_font_size:11"
+command-palette-entry = title:"Reset Terminal Attributes",description:"Send SGR reset (CSI 0 m) to fix stuck colors or styling.",action:"csi:0m"
+
 # Local overrides
-config-file = .config.local
+config-file = ?.config.local

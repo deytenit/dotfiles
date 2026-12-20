@@ -15,38 +15,81 @@ window#waybar.hidden {
   opacity: 0.2;
 }
 
+tooltip {
+  background: @base;
+  color: @text;
+  border: 1px solid @border;
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: @text;
+  padding: 4px 6px;
+}
+
+/* Native GTK3 popup menu (@ermnvldmr/ui) */
+menu {
+  background: @base;
+  color: @text;
+  border: 1px solid alpha(@muted, 0.35);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+menuitem {
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: @text;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+menuitem:hover {
+  background: @cyan-blur;
+  color: @cyan-focus;
+}
+
+separator {
+  background: alpha(@muted, 0.3);
+  min-height: 1px;
+  margin: 4px 8px;
+}
+
+/* System */
 #system {
   background: @base;
 }
 
 #system #custom-pacman {
-  padding: 0 12px;
-
+  padding: 0 12px 0 14px;
   color: @text;
+  transition: background 200ms ease, color 200ms ease;
 }
 
+#system #custom-pacman:hover {
+  background: @blue-blur;
+  color: @blue-focus;
+}
+
+/* IRL */
 #irl {
   margin-left: 8px;
-
   background: @base;
 }
 
 #irl #clock {
   padding: 0 12px;
-
   color: @text;
 }
 
 #irl #custom-weather {
   padding: 0 12px;
-
   color: @cyan-focus;
   background: @cyan-blur;
 }
 
+/* Keyboard */
 #keyboard {
   margin-left: 8px;
-
   color: @text;
   background: @base;
 }
@@ -57,107 +100,185 @@ window#waybar.hidden {
 
 #keyboard #keyboard-state {
   padding: 0 12px;
-
   color: @red-focus;
   background: @red-blur;
 }
 
-/*
+/* Center: Workspaces, Window, Notifications, Darkman */
 #workspace #workspaces {
-  transition: none;
+  background: @base;
+  padding: 0;
 }
 
 #workspace #workspaces button {
-  transition: 300ms;
-  padding-left: 4px;
-  padding-right: 4px;
+  padding: 0 10px;
+  margin: 0;
+  min-height: 30px;
   border-radius: 8px;
+  color: @subtext;
+  background: transparent;
+  transition: background 200ms ease, color 200ms ease;
 }
 
-#workspace #workspaces button.persistent {
-  color: @text;
-  font-size: 12px;
-}
-*/
-
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
-/*
 #workspace #workspaces button:hover {
   box-shadow: inherit;
   text-shadow: inherit;
-  border-radius: 8px;
-  color: @base;
-  background: @text;
+  background: @surface0;
+  color: @text;
 }
 
-#workspace #workspaces button.focused {
-  color: white;
+#workspace #workspaces button.active {
+  background: @blue-blur;
+  color: @blue-focus;
 }
-*/
+
+#workspace #workspaces button.urgent {
+  background: @red-blur;
+  color: @red-focus;
+}
+
+#workspace #workspaces button.empty {
+  color: @muted;
+}
 
 #workspace #window {
+  margin-left: 8px;
   padding: 0 12px;
-
   background: @base;
   color: @text;
 }
 
-#workspace #custom-dunst {
+#workspace #custom-notification {
   margin-left: 8px;
   padding: 0 12px;
-
   background: @base;
   color: @text;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+#workspace #custom-notification:hover {
+  background: @surface0;
+}
+
+#workspace #custom-notification.notification,
+#workspace #custom-notification.inhibited-notification {
+  background: @violet-blur;
+  color: @violet-focus;
+}
+
+#workspace #custom-notification.dnd-none,
+#workspace #custom-notification.dnd-notification,
+#workspace #custom-notification.dnd-inhibited-none,
+#workspace #custom-notification.dnd-inhibited-notification {
+  background: @orange-blur;
+  color: @orange-focus;
 }
 
 #workspace #custom-darkman {
   margin-left: 8px;
   padding: 0 12px;
-
   background: @base;
   color: @text;
+  transition: background 200ms ease, color 200ms ease;
 }
 
+#workspace #custom-darkman:hover {
+  background: @surface0;
+}
+
+#workspace #custom-darkman.dark {
+  color: @violet;
+}
+
+#workspace #custom-darkman.light {
+  color: @orange;
+}
+
+/* Privacy indicators */
+#privacy {
+  margin-right: 8px;
+  padding: 0;
+  background: transparent;
+}
+
+#privacy-item {
+  padding: 0 10px;
+  margin-left: 4px;
+  border-radius: 8px;
+}
+
+#privacy-item.audio-in {
+  background: @red-blur;
+  color: @red-focus;
+}
+
+#privacy-item.screenshare {
+  background: @orange-blur;
+  color: @orange-focus;
+}
+
+/* System Tray (always Rainby neutral-950 dark pill so white tray icons stay visible in light mode) */
 #tray {
   margin-right: 8px;
   padding: 0 12px;
   transition: none;
-
-  background: #11111b;
+  background: #262626;
+  color: #F6F6F6;
 }
 
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: @orange-blur;
+  color: @orange-focus;
+}
+
+/* Media */
 #media {
   margin-right: 8px;
-
   color: @text;
   background: @base;
 }
 
-#media #custom-mediaplayer {
-  padding: 0 8px;
-  transition: 300ms;
+#media #custom-cava {
+  padding: 0 8px 0 10px;
+  color: @violet;
+  letter-spacing: 1px;
 }
 
-#media .playing {
+#media #mpris {
+  padding: 0 10px;
+  transition: background 250ms ease, color 250ms ease;
+}
+
+#media #mpris.playing {
   color: @green-focus;
   background: @green-blur;
 }
 
-#media .paused {
+#media #mpris.paused {
   color: @yellow-focus;
   background: @yellow-blur;
 }
 
-#media .idle {
+#media #mpris.stopped {
   background: @base;
-}
-
-#media #audio {
 }
 
 #media #audio #wireplumber {
   padding: 0 12px;
-  transition: none;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+#media #audio #wireplumber:hover {
+  background: @surface0;
+}
+
+#media #audio #wireplumber.muted {
+  color: @muted;
 }
 
 #media #audio #wireplumber.source {
@@ -168,6 +289,48 @@ window#waybar.hidden {
   padding: 0 12px 0 8px;
 }
 
+/* Connectivity */
+#connectivity {
+  margin-right: 8px;
+  background: @base;
+  color: @text;
+}
+
+#connectivity #network {
+  padding: 0 8px 0 12px;
+  color: @text;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+#connectivity #network:hover {
+  background: @surface0;
+}
+
+#connectivity #network.disconnected {
+  color: @red;
+}
+
+#connectivity #bluetooth {
+  padding: 0 12px 0 8px;
+  color: @text;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+#connectivity #bluetooth:hover {
+  background: @surface0;
+}
+
+#connectivity #bluetooth.disabled,
+#connectivity #bluetooth.off {
+  color: @muted;
+}
+
+#connectivity #bluetooth.connected {
+  background: @blue-blur;
+  color: @blue-focus;
+}
+
+/* Hardware drawer */
 #hardware {
   background: @base;
   color: @text;
@@ -177,24 +340,56 @@ window#waybar.hidden {
   min-width: 16px;
 }
 
-#hardware #idle_inhibitor {
-  padding: 0 12px;
-  transition: 300ms;
+#hardware #cpu,
+#hardware #memory,
+#hardware #temperature,
+#hardware #backlight,
+#hardware #idle_inhibitor,
+#hardware #power-profiles-daemon,
+#hardware #gamemode {
+  padding: 0 10px;
+  transition: background 200ms ease, color 200ms ease;
 }
 
-#hardware #idle_inhibitor:hover {
-  background: @text;
-  color: @base;
-}
-
-#hardware #power-profiles-daemon {
-  padding: 0 12px;
-  transition: 300ms;
-}
-
+#hardware #cpu:hover,
+#hardware #memory:hover,
+#hardware #temperature:hover,
+#hardware #backlight:hover,
+#hardware #idle_inhibitor:hover,
 #hardware #power-profiles-daemon:hover {
-  background: @text;
-  color: @base;
+  background: @surface0;
+  color: @text;
+}
+
+#hardware #temperature.critical {
+  background: @red-blur;
+  color: @red-focus;
+}
+
+#hardware #backlight {
+  color: @yellow;
+}
+
+#hardware #idle_inhibitor.activated {
+  background: @violet-blur;
+  color: @violet-focus;
+}
+
+#hardware #power-profiles-daemon.performance {
+  color: @red;
+}
+
+#hardware #power-profiles-daemon.balanced {
+  color: @blue;
+}
+
+#hardware #power-profiles-daemon.power-saver {
+  color: @green;
+}
+
+#hardware #gamemode {
+  background: @green-blur;
+  color: @green-focus;
 }
 
 #hardware #battery {
@@ -215,7 +410,6 @@ window#waybar.hidden {
 #hardware #battery.critical:not(.charging) {
   color: @red-focus;
   background-color: @red-blur;
-
   animation-name: blink;
   animation-duration: 0.5s;
   animation-timing-function: linear;

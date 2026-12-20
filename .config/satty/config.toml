@@ -1,0 +1,26 @@
+[general]
+fullscreen = false
+early-exit = true
+corner-roundness = 12
+initial-tool = "brush"
+copy-command = "wl-copy"
+annotation-size-factor = 2
+output-filename = "~/Pictures/Screenshots/satty-%Y%m%d-%H%M%S.png"
+save-after-copy = false
+default-hide-toolbars = false
+disable-notifications = false
+
+[font]
+family = "NotoSans Nerd Font"
+style = "Regular"
+
+[color-palette]
+palette = [
+  "#FD876C",
+  "#FB9B3C",
+  "#F9DB16",
+  "#B6D167",
+  "#45B6CB",
+  "#5F9EFB",
+  "#837FFA",
+]

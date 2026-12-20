@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
-rofi \
-	-show run \
-	-scroll-method 0 \
-	-terminal kitty \
-	-theme "$HOME"/.config/rofi/config/runner.rasi
+set -euo pipefail
+
+terminal="${TERMINAL:-ghostty}"
+
+exec rofi \
+    -show run \
+    -modes "run,drun,window,filebrowser" \
+    -show-icons \
+    -scroll-method 0 \
+    -terminal "$terminal" \
+    -kb-cancel Escape \
+    -theme "$HOME/.config/rofi/config/launcher.rasi" \
+    "$@"

@@ -1,0 +1,11 @@
+name: SwayOSD
+category: Desktop
+description: On-screen display for volume, brightness, and Caps Lock
+platforms:
+  linux:
+    link:
+      - style.css
+      - [../../themes/rainby/powering/swayosd/rainby-dark.css, ~/.config/swayosd/dark.css]
+      - [../../themes/rainby/powering/swayosd/rainby-light.css, ~/.config/swayosd/light.css]
+    copy:
+      - [.theme.css, ~/.config/swayosd/.theme.css]

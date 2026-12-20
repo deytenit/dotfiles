@@ -1,0 +1,7 @@
+name: Satty
+category: Desktop
+description: Modern screenshot annotation tool
+platforms:
+  linux:
+    link:
+      - config.toml

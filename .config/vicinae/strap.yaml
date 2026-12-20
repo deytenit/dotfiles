@@ -1,0 +1,8 @@
+name: Vicinae
+category: Desktop
+description: Vicinae launcher Rainby themes
+platforms:
+  linux:
+    link:
+      - [../../themes/rainby/powering/vicinae/rainby-dark.toml, ~/.local/share/vicinae/themes/rainby-dark.toml]
+      - [../../themes/rainby/powering/vicinae/rainby-light.toml, ~/.local/share/vicinae/themes/rainby-light.toml]

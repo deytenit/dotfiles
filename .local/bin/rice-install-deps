@@ -1,0 +1,285 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DRY_RUN=0
+SKIP_PLUGINS=0
+WITH_HOWDY=0
+
+OFFICIAL_PKGS=(
+    rofi
+    hyprpm
+    hyprsunset
+    hyprpolkitagent
+    swaync
+    swayosd
+    satty
+    adw-gtk-theme
+    kvantum
+    qt6ct
+    lazygit
+    yazi
+    zoxide
+    btop
+    atuin
+    cava
+    bluetui
+    impala
+    wiremix
+)
+
+AUR_PKGS=(
+    vicinae-bin
+    zen-browser-bin
+    vesktop-bin
+)
+
+usage() {
+    cat <<'EOF'
+Usage: rice-install-deps [OPTIONS]
+
+Install Rainby rice packages, Hyprland plugins (hyprpm), Fish plugins (fisher),
+and optionally Howdy IR face authentication for hyprlock.
+
+Options:
+  --dry-run        Print every command and PAM snippet without making changes
+  --skip-plugins   Skip hyprpm plugin installation/enabling
+  --with-howdy     Install Howdy (AUR), inspect /dev/video*, and configure /etc/pam.d/hyprlock
+  -h, --help       Show this help message
+EOF
+}
+
+log() {
+    printf '[rice-install-deps] %s\n' "$*"
+}
+
+warn() {
+    printf '[rice-install-deps] WARNING: %s\n' "$*" >&2
+}
+
+run_cmd() {
+    if (( DRY_RUN )); then
+        printf '[dry-run] '
+        printf '%q ' "$@"
+        printf '\n'
+    else
+        "$@"
+    fi
+}
+
+parse_args() {
+    while (( $# > 0 )); do
+        case "$1" in
+            --dry-run)
+                DRY_RUN=1
+                ;;
+            --skip-plugins)
+                SKIP_PLUGINS=1
+                ;;
+            --with-howdy)
+                WITH_HOWDY=1
+                ;;
+            -h|--help)
+                usage
+                exit 0
+                ;;
+            *)
+                warn "Unknown option: $1"
+                usage >&2
+                exit 2
+                ;;
+        esac
+        shift
+    done
+}
+
+detect_aur_helper() {
+    if command -v yay >/dev/null 2>&1; then
+        printf 'yay'
+    elif command -v paru >/dev/null 2>&1; then
+        printf 'paru'
+    else
+        printf ''
+    fi
+}
+
+install_packages() {
+    local aur_helper
+    aur_helper="$(detect_aur_helper)"
+
+    if [[ -n "$aur_helper" ]]; then
+        if command -v pacman >/dev/null 2>&1 && pacman -Qi rofi-lbonn-wayland-git >/dev/null 2>&1; then
+            log "Replacing legacy rofi-lbonn-wayland-git with upstream rofi (2.0+)..."
+            run_cmd sudo pacman -Rdd --noconfirm rofi-lbonn-wayland-git
+        fi
+        log "Installing official [extra] packages via ${aur_helper}..."
+        run_cmd "$aur_helper" -S --needed "${OFFICIAL_PKGS[@]}"
+        log "Installing AUR packages via ${aur_helper}..."
+        run_cmd "$aur_helper" -S --needed "${AUR_PKGS[@]}"
+    elif command -v pacman >/dev/null 2>&1; then
+        if pacman -Qi rofi-lbonn-wayland-git >/dev/null 2>&1; then
+            log "Replacing legacy rofi-lbonn-wayland-git with upstream rofi (2.0+)..."
+            run_cmd sudo pacman -Rdd --noconfirm rofi-lbonn-wayland-git
+        fi
+        log "Installing official [extra] packages via pacman..."
+        run_cmd sudo pacman -S --needed "${OFFICIAL_PKGS[@]}"
+        warn "No AUR helper (yay/paru) found; skipping AUR packages: ${AUR_PKGS[*]}"
+    else
+        warn "pacman not found; cannot install Arch packages automatically."
+    fi
+}
+
+install_hyprpm_plugins() {
+    if (( SKIP_PLUGINS )); then
+        log "Skipping Hyprland plugins (--skip-plugins)."
+        return 0
+    fi
+
+    if ! command -v hyprpm >/dev/null 2>&1 && (( ! DRY_RUN )); then
+        warn "hyprpm is not installed yet; skipping Hyprland plugins."
+        return 0
+    fi
+
+    log "Updating and enabling Hyprland plugins (hyprexpo, dynamic-cursors)..."
+    if ! run_cmd hyprpm update; then
+        warn "hyprpm update failed; continuing with remaining steps."
+    fi
+
+    if (( DRY_RUN )); then
+        run_cmd hyprpm add https://github.com/hyprwm/hyprland-plugins
+        run_cmd hyprpm enable hyprexpo
+        run_cmd hyprpm add https://github.com/VirtCode/hypr-dynamic-cursors
+        run_cmd hyprpm enable dynamic-cursors
+        run_cmd hyprpm reload
+        return 0
+    fi
+
+    local listed
+    listed="$(hyprpm list 2>/dev/null || true)"
+    if ! grep -q 'hyprland-plugins' <<<"$listed"; then
+        hyprpm add https://github.com/hyprwm/hyprland-plugins || true
+    fi
+    hyprpm enable hyprexpo || true
+
+    if ! grep -q 'hypr-dynamic-cursors' <<<"$listed"; then
+        hyprpm add https://github.com/VirtCode/hypr-dynamic-cursors || true
+    fi
+    hyprpm enable dynamic-cursors || true
+    hyprpm reload || true
+}
+
+install_fish_plugins() {
+    if ! command -v fish >/dev/null 2>&1; then
+        warn "fish not found; skipping Fisher plugin update."
+        return 0
+    fi
+
+    if (( DRY_RUN )); then
+        log "Updating Fish plugins via Fisher (if installed)..."
+        run_cmd fish -c 'if functions -q fisher; fisher update; else; echo "fisher not installed"; end'
+        return 0
+    fi
+
+    if fish -c 'functions -q fisher' >/dev/null 2>&1; then
+        log "Updating Fish plugins via Fisher..."
+        fish -c 'fisher update'
+    else
+        warn "Fisher is not installed in fish. Install it with:"
+        printf '  fish -c '\''curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'\''\n'
+    fi
+}
+
+detect_howdy_pam_line() {
+    if [[ -f /lib/security/pam_howdy.so ]]; then
+        printf 'auth sufficient /lib/security/pam_howdy.so'
+    elif [[ -f /usr/lib/security/pam_howdy.so ]]; then
+        printf 'auth sufficient /usr/lib/security/pam_howdy.so'
+    elif [[ -f /lib/security/pam_python.so && -f /lib/security/howdy/pam.py ]]; then
+        printf 'auth sufficient /lib/security/pam_python.so /lib/security/howdy/pam.py'
+    elif [[ -f /usr/lib/security/pam_python.so && -f /usr/lib/security/howdy/pam.py ]]; then
+        printf 'auth sufficient /usr/lib/security/pam_python.so /usr/lib/security/howdy/pam.py'
+    else
+        return 1
+    fi
+}
+
+setup_howdy() {
+    if (( ! WITH_HOWDY )); then
+        return 0
+    fi
+
+    local aur_helper
+    aur_helper="$(detect_aur_helper)"
+
+    log "Setting up Howdy IR authentication for hyprlock..."
+    if [[ -n "$aur_helper" ]]; then
+        run_cmd "$aur_helper" -S --needed howdy v4l-utils
+    else
+        warn "No AUR helper (yay/paru) found; install 'howdy' from AUR manually."
+    fi
+
+    log "Listing available video/IR devices:"
+    if command -v v4l2-ctl >/dev/null 2>&1; then
+        v4l2-ctl --list-devices 2>/dev/null || ls -la /dev/video* 2>/dev/null || true
+    else
+        ls -la /dev/video* 2>/dev/null || log "No /dev/video* devices detected."
+    fi
+
+    local howdy_pam_line=""
+    howdy_pam_line="$(detect_howdy_pam_line || true)"
+
+    if (( DRY_RUN )); then
+        local preview_pam_line="${howdy_pam_line:-auth sufficient /lib/security/pam_howdy.so}"
+        local pam_content
+        pam_content="$(cat <<EOF
+# PAM stack for hyprlock with password fallback + Howdy IR auth
+auth sufficient pam_unix.so try_first_pass likeauth nullok
+${preview_pam_line}
+auth include login
+EOF
+)"
+        log "[dry-run] Would verify an installed Howdy PAM module on disk, back up /etc/pam.d/hyprlock (if present), and write:"
+        printf '%s\n' "$pam_content"
+    elif [[ -z "$howdy_pam_line" ]]; then
+        warn "No installed Howdy PAM module found on disk; skipping /etc/pam.d/hyprlock to avoid writing a broken PAM entry."
+    else
+        local pam_content
+        pam_content="$(cat <<EOF
+# PAM stack for hyprlock with password fallback + Howdy IR auth
+auth sufficient pam_unix.so try_first_pass likeauth nullok
+${howdy_pam_line}
+auth include login
+EOF
+)"
+        if [[ -f /etc/pam.d/hyprlock && ! -f /etc/pam.d/hyprlock.bak ]]; then
+            sudo cp -a /etc/pam.d/hyprlock /etc/pam.d/hyprlock.bak
+        fi
+        printf '%s\n' "$pam_content" | sudo tee /etc/pam.d/hyprlock >/dev/null
+        log "Wrote /etc/pam.d/hyprlock (with pam_unix.so password fallback)."
+    fi
+
+    cat <<'EOF'
+
+Next steps for Howdy IR camera setup:
+  1. Identify your IR camera from the /dev/video* list above (usually the grayscale/IR node).
+  2. Set `device_path = /dev/videoX` in Howdy's config:
+       sudo howdy config
+  3. Enroll your face model:
+       sudo howdy add
+  4. Test recognition before relying on it:
+       sudo howdy test
+  5. Note for hyprlock: ~/.config/hypr/hyprlock.conf defaults to `ignore_empty_input = true`.
+     Set `ignore_empty_input = false` there if you want pressing Enter on an empty field
+     to trigger a Howdy IR scan.
+EOF
+}
+
+main() {
+    parse_args "$@"
+    install_packages
+    install_hyprpm_plugins
+    install_fish_plugins
+    setup_howdy
+    log "Done!"
+}
+
+main "$@"

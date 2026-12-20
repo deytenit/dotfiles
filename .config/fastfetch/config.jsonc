@@ -1,0 +1,105 @@
+// Fastfetch configuration — Rainby spectral layout
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "arch",
+        "color": {
+            "1": "#5F9EFB",
+            "2": "#837FFA"
+        },
+        "padding": {
+            "top": 0,
+            "left": 1,
+            "right": 3
+        }
+    },
+    "display": {
+        "separator": " ",
+        "color": {
+            "keys": "#888888",
+            "title": "#5F9EFB"
+        }
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "key": "╭────────────╮",
+            "keyColor": "#5F9EFB"
+        },
+        {
+            "type": "title",
+            "key": "│ {#38;2;95;158;251}󰣇 host     {#keys}│",
+            "format": "{#38;2;95;158;251}{user-name}{#38;2;136;136;136}@{#38;2;131;127;250}{host-name}"
+        },
+        {
+            "type": "os",
+            "key": "│ {#38;2;131;127;250} os       {#keys}│",
+            "format": "{pretty-name} ({arch})"
+        },
+        {
+            "type": "kernel",
+            "key": "│ {#38;2;69;182;203} kernel   {#keys}│",
+            "format": "{release}"
+        },
+        {
+            "type": "wm",
+            "key": "│ {#38;2;95;158;251} wm       {#keys}│",
+            "format": "{pretty-name} ({protocol-name})"
+        },
+        {
+            "type": "shell",
+            "key": "│ {#38;2;182;209;103} shell    {#keys}│",
+            "format": "{pretty-name}{?version} {version}{?}"
+        },
+        {
+            "type": "terminal",
+            "key": "│ {#38;2;249;219;22} terminal {#keys}│",
+            "format": "{pretty-name}{?version} {version}{?}"
+        },
+        {
+            "type": "custom",
+            "key": "├────────────┤",
+            "keyColor": "#5F9EFB"
+        },
+        {
+            "type": "cpu",
+            "key": "│ {#38;2;250;164;37}󰍛 cpu      {#keys}│",
+            "format": "{name} ({cores-logical}) @ {freq-max}"
+        },
+        {
+            "type": "gpu",
+            "key": "│ {#38;2;253;135;108}󰢮 gpu      {#keys}│",
+            "format": "{name}"
+        },
+        {
+            "type": "memory",
+            "key": "│ {#38;2;131;127;250} memory   {#keys}│",
+            "format": "{used} / {total} ({percentage})"
+        },
+        {
+            "type": "battery",
+            "key": "│ {#38;2;182;209;103}󰁹 battery  {#keys}│",
+            "format": "{capacity} [{status}]"
+        },
+        {
+            "type": "display",
+            "key": "│ {#38;2;69;182;203}󰍹 display  {#keys}│",
+            "format": "{width}x{height} @ {refresh-rate}Hz"
+        },
+        {
+            "type": "custom",
+            "key": "├────────────┤",
+            "keyColor": "#837FFA"
+        },
+        {
+            "type": "custom",
+            "key": "│ {#38;2;95;158;251} rainby   {#keys}│",
+            "format": "{#38;2;253;135;108}●  {#38;2;250;164;37}●  {#38;2;249;219;22}●  {#38;2;182;209;103}●  {#38;2;69;182;203}●  {#38;2;95;158;251}●  {#38;2;131;127;250}●"
+        },
+        {
+            "type": "custom",
+            "key": "╰────────────╯",
+            "keyColor": "#837FFA"
+        }
+    ]
+}

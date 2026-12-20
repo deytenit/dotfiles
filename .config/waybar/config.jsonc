@@ -1,43 +1,65 @@
 // -*- mode: jsonc -*-
 {
-  "height": 30,
+  "height": 34,
   "spacing": 0,
   "margin": "8 8 0 8",
   "modules-left": ["group/system", "group/irl", "group/keyboard"],
   "modules-center": ["group/workspace"],
-  "modules-right": ["tray", "group/media", "group/hardware"],
+  "modules-right": ["privacy", "tray", "group/media", "group/connectivity", "group/hardware"],
 
-  // Modules configuration
-  // System
+  // System (Pacman updates + Power popup menu on click)
   "group/system": {
     "orientation": "inherit",
-    // "drawer": {
-    //   "transition-duration": 300,
-    //   "children-class": "group-system",
-    //   "transition-left-to-right": true,
-    // },
-    "modules": [
-      "custom/pacman"
-    ]
+    "modules": ["custom/pacman"]
   },
   "custom/pacman": {
     "format": "{}",
-    "interval": 3600, // Run every hour
-    "exec": "$HOME/.config/waybar/scripts/custom-pacman.sh", // Fetch number of outdate packages
-    "exec-if": "exit 0", // Always run
-    "tooltip": false
+    "interval": 3600,
+    "exec": "$HOME/.config/waybar/scripts/custom-pacman.sh",
+    "exec-if": "exit 0",
+    "tooltip": true,
+    "tooltip-format": "Click for System Menu",
+    "menu": "on-click",
+    "menu-file": "~/.config/waybar/menus/power-menu.xml",
+    "menu-actions": {
+      "lock": "pidof hyprlock || hyprlock",
+      "suspend": "systemctl suspend",
+      "logout": "hyprctl dispatch exit",
+      "reboot": "systemctl reboot",
+      "shutdown": "systemctl poweroff",
+      "toggle-theme": "darkman toggle && pkill -RTMIN+9 waybar"
+    }
   },
 
-  // IRL
+  // IRL (Interactive calendar clock + weather)
   "group/irl": {
     "orientation": "inherit",
     "modules": ["clock", "custom/weather"]
   },
   "clock": {
-    // "timezone": "America/New_York",
     "format": "<b>{:%H:%M</b>\t%Y %B %d}",
+    "tooltip": true,
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "on-click": "thunderbird -calendar",
-    "tooltip": false
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "first-day-of-week": 1,
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#5F9EFB'><b>{}</b></span>",
+        "days": "<b>{}</b>",
+        "weeks": "<span color='#45B6CB'><b>W{}</b></span>",
+        "weekdays": "<span color='#FB9B3C'><b>{}</b></span>",
+        "today": "<span color='#FD876C'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
   "custom/weather": {
     "format": "<b>{}</b>",
@@ -47,7 +69,7 @@
     "return-type": "json"
   },
 
-  // keyboard
+  // Keyboard
   "group/keyboard": {
     "orientation": "inherit",
     "modules": ["hyprland/language", "keyboard-state"]
@@ -67,70 +89,152 @@
     }
   },
 
-  // Workspace
+  // Workspace, Active Window, Notifications, Darkman
   "group/workspace": {
     "orientation": "inherit",
-    "modules": ["hyprland/window", "custom/dunst", "custom/darkman"]
+    "modules": [
+      "hyprland/workspaces",
+      "hyprland/window",
+      "custom/notification",
+      "custom/darkman"
+    ]
   },
-  // "hyprland/workspaces": {
-  //   "disable-scroll": true,
-  //   "persistent-workspaces": {
-  //     "1": [],
-  //     "2": [],
-  //     "3": [],
-  //     "4": []
-  //   }
-  // },
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": false,
+    "format": "{name} {windows}",
+    "format-window-separator": " ",
+    "window-rewrite-default": "󰣆",
+    "window-rewrite-group-threshold": 2,
+    "window-rewrite-group-format": "{icon}×{count}",
+    "window-rewrite": {
+      "class<com\\.mitchellh\\.ghostty>": "󰊠",
+      "class<ghostty>": "󰊠",
+      "class<com\\.rainby\\.tui-float>": "",
+      "class<firefox.*>": "󰈹",
+      "class<chromium|google-chrome|brave-browser>": "",
+      "class<code|code-oss|codium>": "󰨞",
+      "title<.*nvim.*>": "",
+      "class<org\\.telegram\\.desktop|TelegramDesktop>": "",
+      "class<discord|vesktop|WebCord>": "󰙯",
+      "class<Spotify|spotify>": "",
+      "class<org\\.gnome\\.Nautilus|nautilus|thunar>": "󰉋",
+      "class<thunderbird|org\\.mozilla\\.Thunderbird>": "󰇮",
+      "class<obsidian>": "󰠮",
+      "class<steam>": "󰓓",
+      "class<mpv|vlc>": "󰕼",
+      "class<satty>": "󰄀"
+    }
+  },
   "hyprland/window": {
-    "max-length": 56,
+    "max-length": 44,
     "rewrite": {
       "": "Hyprland"
     },
     "separate-outputs": true
   },
-  "custom/dunst": {
-    "format": "{}",
-    "exec": "sleep 1 && [[ `dunstctl is-paused` == \"true\" ]] && echo \"\" || echo \"\"",
-    "on-click": "dunstctl set-paused toggle",
-    "interval": "once",
-    "exec-on-event": true,
-    "tooltip": false
+  "custom/notification": {
+    "tooltip": true,
+    "escape": true,
+    "return-type": "json",
+    "format": "{icon}<sup>{0}</sup>",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󱅫",
+      "inhibited-none": "󰂚",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "exec": "$HOME/.config/waybar/scripts/custom-notification.sh status",
+    "on-click": "$HOME/.config/waybar/scripts/custom-notification.sh toggle",
+    "on-click-right": "$HOME/.config/waybar/scripts/custom-notification.sh dnd"
   },
   "custom/darkman": {
     "format": "{}",
-    "exec": "sleep 1 && [[ `darkman get` == 'dark' ]] && echo '' || echo ''",
-    "on-click": "darkman toggle",
+    "return-type": "json",
+    "exec": "$HOME/.config/waybar/scripts/custom-darkman.sh",
+    "on-click": "darkman toggle && pkill -RTMIN+9 waybar",
+    "signal": 9,
     "interval": "once",
-    "exec-on-event": true,
-    "tooltip": false
+    "exec-on-event": false,
+    "tooltip": true
   },
 
-  // Tray
+  // Privacy indicators (PipeWire audio-in & screenshare)
+  "privacy": {
+    "icon-spacing": 6,
+    "icon-size": 14,
+    "transition-duration": 250,
+    "ignore-monitor": true,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true,
+        "tooltip-icon-size": 18
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 18
+      }
+    ],
+    "ignore": [
+      {
+        "type": "audio-in",
+        "name": "cava"
+      }
+    ]
+  },
+
+  // System Tray
   "tray": {
-    // "icon-size": 21,
-    "spacing": 12
+    "icon-size": 16,
+    "spacing": 10
   },
 
-  // Media
+  // Media (Cava visualizer + native MPRIS + WirePlumber audio)
   "group/media": {
     "orientation": "inherit",
-    "modules": ["custom/mediaplayer", "group/audio"]
+    "modules": ["custom/cava", "mpris", "group/audio"]
   },
-  "custom/mediaplayer": {
-    "format": "{icon} {text}",
-    "format-icons": {
+  "custom/cava": {
+    "format": "{}",
+    "exec": "$HOME/.config/waybar/scripts/waybar-cava.sh",
+    "exec-if": "command -v cava >/dev/null 2>&1",
+    "hide-empty-text": true,
+    "tooltip": false
+  },
+  "mpris": {
+    "format": "{player_icon} {dynamic}",
+    "format-paused": "{status_icon} <i>{dynamic}</i>",
+    "format-stopped": "",
+    "dynamic-order": ["title", "artist"],
+    "title-len": 22,
+    "artist-len": 14,
+    "dynamic-len": 34,
+    "player-icons": {
+      "default": "󰎆",
       "spotify": "",
-      "firefox": "󰈹"
+      "firefox": "󰈹",
+      "chromium": "",
+      "mpv": "󰕼",
+      "vlc": "󰕼"
     },
-    "escape": true,
-    "return-type": "json",
-    "max-length": 36,
+    "status-icons": {
+      "playing": "󰐊",
+      "paused": "󰏤",
+      "stopped": "󰓛"
+    },
+    "tooltip": true,
+    "tooltip-format": "{player} ({status})\n{title} — {artist}\n{album}",
     "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl stop",
-    "smooth-scrolling-threshold": 10, // This value was tested using a trackpad, it should be lowered if using a mouse.
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next",
     "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous",
-    "exec": "$HOME/.config/waybar/scripts/custom-mediaplayer.py 2> /dev/null"
+    "on-scroll-down": "playerctl previous"
   },
   "group/audio": {
     "orientation": "inherit",
@@ -141,23 +245,92 @@
     "format": "",
     "format-muted": "",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "$HOME/.config/waybar/scripts/launch-tui.sh wiremix pavucontrol pwvucontrol",
     "tooltip-format": "{node_name} ({volume}%)"
   },
   "wireplumber": {
     "format": "{volume}% {icon}",
-    "format-muted": "",
-    "on-click": "pwvucontrol",
-    "format-icons": ["", "", ""]
+    "format-muted": "󰖁",
+    "on-click": "$HOME/.config/waybar/scripts/launch-tui.sh wiremix pavucontrol pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "format-icons": ["", "", ""],
+    "tooltip-format": "{node_name} ({volume}%)"
   },
-  // Hardware
+
+  // Connectivity (Wi-Fi Impala + Bluetooth Bluetui)
+  "group/connectivity": {
+    "orientation": "inherit",
+    "modules": ["network", "bluetooth"]
+  },
+  "network": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈁",
+    "format-disconnected": "󰤭",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}\n󰕒 {bandwidthUpBits}  󰇚 {bandwidthDownBits}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\n󰕒 {bandwidthUpBits}  󰇚 {bandwidthDownBits}",
+    "tooltip-format-disconnected": "Network disconnected",
+    "on-click": "$HOME/.config/waybar/scripts/launch-tui.sh impala nmtui"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
+    "on-click": "$HOME/.config/waybar/scripts/launch-tui.sh bluetui bluetoothctl"
+  },
+
+  // Hardware (Battery + hover-expandable telemetry & controls drawer)
   "group/hardware": {
     "orientation": "inherit",
     "drawer": {
-      "transition-duration": "300",
+      "transition-duration": 300,
       "children-class": "group-hardware",
       "transition-left-to-right": false
     },
-    "modules": ["battery", "idle_inhibitor", "power-profiles-daemon"]
+    "modules": [
+      "battery",
+      "cpu",
+      "memory",
+      "temperature",
+      "backlight",
+      "idle_inhibitor",
+      "power-profiles-daemon",
+      "gamemode"
+    ]
+  },
+  "cpu": {
+    "interval": 3,
+    "format": " {usage}%",
+    "tooltip": true,
+    "on-click": "$HOME/.config/waybar/scripts/launch-tui.sh btop htop top"
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {percentage}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G ({percentage}%)",
+    "on-click": "$HOME/.config/waybar/scripts/launch-tui.sh btop htop top"
+  },
+  "temperature": {
+    "interval": 5,
+    "critical-threshold": 82,
+    "format": "{icon} {temperatureC}°",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "Temperature: {temperatureC}°C"
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "scroll-step": 5,
+    "on-scroll-up": "brightnessctl s +5%",
+    "on-scroll-down": "brightnessctl s 5%-",
+    "tooltip-format": "Brightness: {percent}%"
   },
   "idle_inhibitor": {
     "format": "{icon}",
@@ -179,9 +352,17 @@
       "power-saver": ""
     }
   },
+  "gamemode": {
+    "format": "{glyph}",
+    "format-alt": "{glyph} {count}",
+    "glyph": "󰊴",
+    "use-icon": false,
+    "hide-not-running": true,
+    "tooltip": true,
+    "tooltip-format": "Gamemode active ({count})"
+  },
   "battery": {
     "states": {
-      // "good": 95,
       "warning": 30,
       "critical": 15
     },
@@ -190,6 +371,7 @@
     "format-full": "{icon}",
     "format-charging": "󰂄",
     "format-plugged": "",
-    "format-icons": ["", "", "", "", ""]
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{capacity}% — {timeTo}"
   }
 }

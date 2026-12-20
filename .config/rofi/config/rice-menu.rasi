@@ -1,0 +1,80 @@
+/* Rainby Rice & Theme Control Menu */
+@import "./shared.rasi"
+
+configuration {
+    show-icons:                  false;
+}
+
+window {
+    width:                       480px;
+}
+
+mainbox {
+    spacing:                     14px;
+    padding:                     18px;
+    children:                    [ "inputbar", "listview" ];
+}
+
+inputbar {
+    padding:                     10px 14px;
+    spacing:                     12px;
+    children:                    [ "prompt", "message" ];
+}
+
+prompt {
+    padding:                     6px 12px;
+    border-radius:               8px;
+    background-color:            @accent-alt;
+    text-color:                  @accent-fg;
+    font:                        "NotoSans Nerd Font SemiBold 10.5";
+}
+
+message {
+    padding:                     4px 6px;
+    border:                      0px solid;
+    border-radius:               0px;
+    background-color:            transparent;
+    text-color:                  @fg-muted;
+}
+
+textbox {
+    font:                        "NotoSans Nerd Font 10";
+    horizontal-align:            1.0;
+    vertical-align:              0.5;
+}
+
+listview {
+    columns:                     1;
+    lines:                       6;
+    fixed-columns:               true;
+    fixed-height:                true;
+    spacing:                     8px;
+}
+
+element {
+    padding:                     13px 16px;
+    border:                      1px solid;
+    border-radius:               10px;
+    border-color:                @border;
+    background-color:            @surface;
+    text-color:                  @fg;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            @surface;
+    border-color:                @border;
+    text-color:                  @fg;
+}
+
+element selected.normal {
+    background-color:            @accent;
+    border-color:                @accent;
+    text-color:                  @accent-fg;
+}
+
+element-text {
+    font:                        "NotoSans Nerd Font 11";
+    horizontal-align:            0.0;
+    vertical-align:              0.5;
+}

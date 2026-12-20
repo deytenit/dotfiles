@@ -1,0 +1,12 @@
+name: SwayNC
+category: Desktop
+description: Wayland notification daemon and control center
+platforms:
+  linux:
+    link:
+      - config.json
+      - style.css
+      - [../../themes/rainby/powering/swaync/rainby-dark.css, ~/.config/swaync/dark.css]
+      - [../../themes/rainby/powering/swaync/rainby-light.css, ~/.config/swaync/light.css]
+    copy:
+      - [.theme.css, ~/.config/swaync/.theme.css]

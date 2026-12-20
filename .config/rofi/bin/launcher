@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
-rofi \
-	-show drun \
-	-modi run,drun,ssh \
-	-scroll-method 0 \
-	-drun-match-fields all \
-	-drun-display-format "{name}" \
-	-no-drun-show-actions \
-	-terminal kitty \
-	-kb-cancel Escape \
-	-theme "$HOME"/.config/rofi/config/launcher.rasi
+set -euo pipefail
+
+terminal="${TERMINAL:-ghostty}"
+
+exec rofi \
+    -show drun \
+    -modes "drun,run,window,filebrowser" \
+    -show-icons \
+    -scroll-method 0 \
+    -drun-match-fields all \
+    -drun-display-format "{name}" \
+    -no-drun-show-actions \
+    -terminal "$terminal" \
+    -kb-cancel Escape \
+    -theme "$HOME/.config/rofi/config/launcher.rasi" \
+    "$@"

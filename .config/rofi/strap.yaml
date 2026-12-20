@@ -5,18 +5,14 @@ platforms:
   linux:
     link:
       - bin
-      - config/askpass.rasi
-      - config/bluetooth.rasi
-      - config/confirm.rasi
-      - config/dark.rasi
+      - config/shared.rasi
       - config/font.rasi
       - config/launcher.rasi
-      - config/light.rasi
-      - config/mpd.rasi
-      - config/network.rasi
-      - config/networkmenu.rasi
       - config/powermenu.rasi
-      - config/runner.rasi
+      - config/confirm.rasi
       - config/screenshot.rasi
+      - config/rice-menu.rasi
+      - [../../themes/rainby/powering/rofi/rainby-dark.rasi, ~/.config/rofi/config/dark.rasi]
+      - [../../themes/rainby/powering/rofi/rainby-light.rasi, ~/.config/rofi/config/light.rasi]
     copy:
       - config/.theme.rasi

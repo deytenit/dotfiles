@@ -8,15 +8,15 @@ Seamlessly synchronizes Hyprland display settings and visuals with:
 Profiles:
   - power-saver:
       • Display: 60Hz (3072x1920@60) - drops panel & GPU power by ~2-4W
-      • Compositor: blur & shadows disabled (reduces GPU render passes)
+      • Compositor: blur, shadows, glow & wobble disabled (reduces GPU render passes)
       • Animated wallpaper: disabled (static hyprpaper wallpaper)
   - balanced:
       • Display: 120Hz (3072x1920@120) - ultra-smooth scrolling
-      • Compositor: blur & shadows enabled
+      • Compositor: blur & shadows enabled; glow & wobble active on AC, paused on battery
       • Animated wallpaper: active when on AC, static when on battery
   - performance:
       • Display: 120Hz (3072x1920@120)
-      • Compositor: blur & shadows enabled
+      • Compositor: blur & shadows enabled; glow & wobble active on AC, paused on battery
       • Animated wallpaper: active when on AC, static when on battery
 """
 
@@ -72,6 +72,45 @@ def hyprctl(args):
     except Exception as e:
         log(f"hyprctl error with args {args}: {e}")
         return False
+
+
+_OPTION_SUPPORT_CACHE = {}
+
+
+def hypr_option_supported(option):
+    if option in _OPTION_SUPPORT_CACHE:
+        return _OPTION_SUPPORT_CACHE[option]
+    try:
+        res = subprocess.run(
+            ["hyprctl", "getoption", option],
+            capture_output=True,
+            text=True,
+            timeout=3,
+        )
+        output = (res.stdout + res.stderr).lower()
+        if "no such option" in output:
+            _OPTION_SUPPORT_CACHE[option] = False
+            return False
+        if res.returncode == 0:
+            _OPTION_SUPPORT_CACHE[option] = True
+            return True
+        return False
+    except Exception:
+        return False
+
+
+def set_optional_keyword(option, value):
+    if hypr_option_supported(option):
+        hyprctl(["keyword", option, value])
+
+
+def set_compositor_effects(base_effects, fancy_effects):
+    base_val = "true" if base_effects else "false"
+    fancy_val = "true" if fancy_effects else "false"
+    hyprctl(["keyword", "decoration:blur:enabled", base_val])
+    hyprctl(["keyword", "decoration:shadow:enabled", base_val])
+    set_optional_keyword("decoration:glow:enabled", fancy_val)
+    set_optional_keyword("decoration:wobble:enabled", fancy_val)
 
 
 def get_current_theme_mode():
@@ -233,17 +272,20 @@ class PowerDaemon:
     def handle_power_source_change(self):
         if self.on_battery:
             set_animated_wallpaper(False)
+            base_ok = (self.active_profile or "balanced") != "power-saver"
+            set_compositor_effects(base_effects=base_ok, fancy_effects=False)
             notify(
                 "Running on Battery",
-                "Switched to battery power. Animated wallpaper paused.",
+                "Switched to battery power. Animated wallpaper, glow & wobble paused.",
                 icon="battery-good-symbolic",
             )
         else:
             if self.active_profile in ("balanced", "performance"):
+                set_compositor_effects(base_effects=True, fancy_effects=True)
                 set_animated_wallpaper(True)
             notify(
                 "Connected to AC Power",
-                "Charging. Full power available.",
+                "Charging. Full visual effects and power available.",
                 icon="ac-adapter-symbolic",
             )
 
@@ -253,25 +295,23 @@ class PowerDaemon:
         if profile == "power-saver":
             # 1. 60Hz display refresh
             hyprctl(["keyword", "monitor", "eDP-1,3072x1920@60,0x0,1.5"])
-            # 2. Disable blur & shadows
-            hyprctl(["keyword", "decoration:blur:enabled", "false"])
-            hyprctl(["keyword", "decoration:shadow:enabled", "false"])
+            # 2. Disable blur, shadows, glow & wobble
+            set_compositor_effects(base_effects=False, fancy_effects=False)
             # 3. Disable animated wallpaper
             set_animated_wallpaper(False)
 
             if send_notification:
                 notify(
                     "Power Saver Active",
-                    "• Display: 60Hz refresh rate\n• Compositor: blur & shadows disabled\n• SoC: max efficiency (15W cap)",
+                    "• Display: 60Hz refresh rate\n• Compositor: blur, shadows, glow & wobble disabled\n• SoC: max efficiency (15W cap)",
                     icon="battery-good-symbolic",
                 )
 
         elif profile == "performance":
             # 1. 120Hz display refresh
             hyprctl(["keyword", "monitor", "eDP-1,3072x1920@120,0x0,1.5"])
-            # 2. Enable blur & shadows
-            hyprctl(["keyword", "decoration:blur:enabled", "true"])
-            hyprctl(["keyword", "decoration:shadow:enabled", "true"])
+            # 2. Enable blur & shadows; glow & wobble on AC
+            set_compositor_effects(base_effects=True, fancy_effects=not self.on_battery)
             # 3. Animated wallpaper on AC
             if not self.on_battery:
                 set_animated_wallpaper(True)
@@ -288,9 +328,8 @@ class PowerDaemon:
         else:  # balanced
             # 1. 120Hz display refresh
             hyprctl(["keyword", "monitor", "eDP-1,3072x1920@120,0x0,1.5"])
-            # 2. Enable blur & shadows
-            hyprctl(["keyword", "decoration:blur:enabled", "true"])
-            hyprctl(["keyword", "decoration:shadow:enabled", "true"])
+            # 2. Enable blur & shadows; glow & wobble on AC
+            set_compositor_effects(base_effects=True, fancy_effects=not self.on_battery)
             # 3. Animated wallpaper on AC
             if not self.on_battery:
                 set_animated_wallpaper(True)

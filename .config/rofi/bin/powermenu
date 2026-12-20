@@ -1,89 +1,61 @@
 #!/usr/bin/env bash
-rofi_command="rofi -theme $HOME/.config/rofi/config/powermenu.rasi"
+set -euo pipefail
 
-uptime=$(uptime -p | sed -e 's/up //g')
+theme_dir="$HOME/.config/rofi/config"
+host="$(hostname 2>/dev/null || uname -n)"
+uptime_str="$(uptime -p | sed -e 's/^up //')"
 
-# Options
-if [[ "$DIR" == "powermenus" ]]; then
-	shutdown=""
-	reboot="󰜉"
-	lock="󰍁"
-	logout="󰗼"
-	ddir="$HOME/.config/rofi/config"
-else
-
-# For some reason the Icons are mess up I don't know why but to fix it uncomment section 2 and comment section 1 but if the section 1 icons are mess up uncomment section 2 and comment section 1
-
-	# Buttons
-	layout=`cat $HOME/.config/rofi/config/powermenu.rasi | grep BUTTON | cut -d'=' -f2 | tr -d '[:blank:],*/'`
-	if [[ "$layout" == "TRUE" ]]; then
-  # Section 1
-    shutdown=""
-    reboot="󰜉"
-    lock="󰍁"
-    logout="󰗼"
-
-	else
-  # Section 1
-    shutdown=""
-    reboot="󰜉"
-    lock="󰍁"
-    logout="󰗼"
-	fi
-	ddir="$HOME/.config/rofi/config"
-fi
-
-# Ask for confirmation
-rdialog () {
-rofi -dmenu\
-    -i\
-    -no-fixed-num-lines\
-    -p "Are You Sure? : "\
-    -theme "$ddir/confirm.rasi"
+confirm_action() {
+    local action="$1"
+    local choice
+    choice="$(
+        printf '󰄬  Yes\n󰅖  No\n' | rofi \
+            -dmenu \
+            -i \
+            -format i \
+            -u 0 \
+            -selected-row 1 \
+            -mesg "Confirm ${action}?" \
+            -theme "$theme_dir/confirm.rasi" || true
+    )"
+    [[ "$choice" == "0" ]]
 }
 
-# Display Help
-show_msg() {
-	rofi -theme "$ddir/askpass.rasi" -e "Options : yes / no / y / n"
-}
+chosen="$(
+    printf \
+        "<span size='24000'>󰌾</span>\n<span size='9500'>Lock</span>|<span size='24000'>󰤄</span>\n<span size='9500'>Suspend</span>|<span size='24000'>󰍃</span>\n<span size='9500'>Logout</span>|<span size='24000'>󰜉</span>\n<span size='9500'>Reboot</span>|<span size='24000'>󰐥</span>\n<span size='9500'>Shutdown</span>" |
+        rofi \
+            -dmenu \
+            -i \
+            -sep '|' \
+            -markup-rows \
+            -format i \
+            -selected-row 0 \
+            -p "󰐥  Power" \
+            -mesg "${host}  •  up ${uptime_str}" \
+            -theme "$theme_dir/powermenu.rasi" || true
+)"
 
-# Variable passed to rofi
-options="$lock\n$logout\n$reboot\n$shutdown"
-
-chosen="$(echo -e "$options" | $rofi_command -p "UP - $uptime" -dmenu -selected-row 0)"
-case $chosen in
-    $shutdown)
-		ans=$(rdialog &)
-		if [[ $ans == "yes" ]] || [[ $ans == "YES" ]] || [[ $ans == "y" ]]; then
-			systemctl poweroff
-		elif [[ $ans == "no" ]] || [[ $ans == "NO" ]] || [[ $ans == "n" ]]; then
-			exit
-        else
-			show_msg
-        fi
-        ;;
-    $reboot)
-		ans=$(rdialog &)
-		if [[ $ans == "yes" ]] || [[ $ans == "YES" ]] || [[ $ans == "y" ]]; then
-			systemctl reboot
-		elif [[ $ans == "no" ]] || [[ $ans == "NO" ]] || [[ $ans == "n" ]]; then
-			exit
-        else
-			show_msg
-        fi
-        ;;
-    $lock)
+case "$chosen" in
+    0)
         hyprlock
         ;;
-    $logout)
-		ans=$(rdialog &)
-		if [[ $ans == "yes" ]] || [[ $ans == "YES" ]] || [[ $ans == "y" ]]; then
-      hyprctl dispatch exit
-		elif [[ $ans == "no" ]] || [[ $ans == "NO" ]] || [[ $ans == "n" ]]; then
-			exit
-        else
-			show_msg
+    1)
+        systemctl suspend
+        ;;
+    2)
+        if confirm_action "Logout"; then
+            hyprctl dispatch exit
+        fi
+        ;;
+    3)
+        if confirm_action "Reboot"; then
+            systemctl reboot
+        fi
+        ;;
+    4)
+        if confirm_action "Shutdown"; then
+            systemctl poweroff
         fi
         ;;
 esac
-

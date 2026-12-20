@@ -1,0 +1,11 @@
+name: Yazi
+category: Terminal
+description: Terminal file manager and Rainby flavors
+platforms:
+  generic:
+    link:
+      - yazi.toml
+      - keymap.toml
+      - theme.toml
+      - [../../themes/rainby/powering/yazi/rainby-dark.toml, ~/.config/yazi/flavors/rainby-dark.yazi/flavor.toml]
+      - [../../themes/rainby/powering/yazi/rainby-light.toml, ~/.config/yazi/flavors/rainby-light.yazi/flavor.toml]

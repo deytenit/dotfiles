@@ -1,7 +1,23 @@
 name: Hyprland
 category: Desktop
-description: Linux window manager
+description: Linux window manager, lockscreen, idle & temperature daemon
 platforms:
   linux:
     link:
-      - [., ~/.config/hypr]
+      - hyprland.lua
+      - hyprland.conf
+      - colors.lua
+      - colors.conf
+      - hyprlock.conf
+      - hypridle.conf
+      - hyprpaper.conf
+      - hyprsunset.conf
+      - scripts
+      - wallpapers
+      - [../../themes/rainby/powering/hyprland/rainby-dark.lua, ~/.config/hypr/rainby-dark.lua]
+      - [../../themes/rainby/powering/hyprland/rainby-light.lua, ~/.config/hypr/rainby-light.lua]
+      - [../../themes/rainby/powering/hyprland/rainby-dark.conf, ~/.config/hypr/rainby-dark.conf]
+      - [../../themes/rainby/powering/hyprland/rainby-light.conf, ~/.config/hypr/rainby-light.conf]
+    copy:
+      - [.theme.lua, ~/.config/hypr/.theme.lua]
+      - [.theme.conf, ~/.config/hypr/.theme.conf]

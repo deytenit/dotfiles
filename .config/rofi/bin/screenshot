@@ -1,85 +1,100 @@
 #!/usr/bin/env bash
-rofi_command="rofi -theme $HOME/.config/rofi/config/screenshot.rasi"
+set -euo pipefail
 
-time=`date -u +%Y-%m-%d-%H%M%S.%3N`
-dir="$HOME/Pictures/Screenshots"
-file="$HOME/Pictures/Screenshots/${time}.png"
+theme_dir="$HOME/.config/rofi/config"
+save_dir="$HOME/Pictures/Screenshots"
+mkdir -p "$save_dir"
 
-# Icons
-icon1="$HOME/.config/dunst/icons/collections.svg"
-icon2="$HOME/.config/dunst/icons/timer.svg"
+timestamp="$(date +%Y-%m-%d_%H-%M-%S)"
+file="$save_dir/${timestamp}.png"
 
-# Buttons
-layout=`cat $HOME/.config/rofi/config/screenshot.rasi | grep BUTTON | cut -d'=' -f2 | tr -d '[:blank:],*/'`
-if [[ "$layout" == "TRUE" ]]; then
-	screen="󰍹"
-	area="󰆞"
-	window="󰖲"
-	infive="󰔝"
-	inten="󰔜"
+freeze_args=()
+if command -v hyprpicker >/dev/null 2>&1; then
+    freeze_args=(--freeze)
+fi
+
+has_satty=false
+satty_label="󰏫  Area  →  Annotate in Satty"
+delayed_label="󰔝  Delayed 5s Area  →  Annotate in Satty"
+if command -v satty >/dev/null 2>&1; then
+    has_satty=true
 else
-	screen="󰍹 Capture Desktop"
-	area="󰆞 Capture Area"
-	window="󰖲 Capture Window"
-	infive="󰔝 Take in 3s"
-	inten="󰔜 Take in 10s"
+    satty_label="󰏫  Area  →  Annotate in Satty (fallback: copy)"
+    delayed_label="󰔝  Delayed 5s Area  →  Annotate in Satty (fallback: copy)"
 fi
 
-# countdown
-countdown () {
-	for sec in `seq $1 -1 1`; do
-		dunstify -t 1000 --replace=699 -i $icon2 "Taking screenshot in : $sec"
-		sleep 1
-	done
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send "$@"
+    fi
 }
 
-# take shots
-shotnow () {
-	sleep 0.5 && grimblast --notify copysave screen "$file"
+countdown() {
+    local seconds="$1"
+    local sec
+    for ((sec = seconds; sec >= 1; sec--)); do
+        notify -u low -t 1000 \
+            -h string:x-canonical-private-synchronous:rainby-screenshot-countdown \
+            "Screenshot" "Capturing in ${sec}s..."
+        sleep 1
+    done
 }
 
-shot5 () {
-	countdown '3'
-	sleep 1 && grimblast --notify copysave screen "$file"
+capture_area_satty() {
+    if [[ "$has_satty" == true ]]; then
+        local tmp_file
+        tmp_file="$(mktemp --suffix=.png)"
+        if grimblast "${freeze_args[@]}" save area "$tmp_file"; then
+            satty \
+                --filename "$tmp_file" \
+                --output-filename "$file" \
+                --copy-command wl-copy \
+                --early-exit || true
+        fi
+        rm -f "$tmp_file"
+    else
+        if grimblast "${freeze_args[@]}" copy area; then
+            notify "Screenshot" "Satty not installed — area copied to clipboard"
+        fi
+    fi
 }
 
-shot10 () {
-	countdown '10'
-	sleep 1 && grimblast --notify copysave screen "$file"
-	notify_view
-}
+chosen="$(
+    printf '%s\n' \
+        "$satty_label" \
+        "󰆞  Area  →  Copy to Clipboard" \
+        "󰖲  Active Window  →  Copy & Save" \
+        "󰍹  Full Screen  →  Copy & Save" \
+        "$delayed_label" |
+        rofi \
+            -dmenu \
+            -i \
+            -format i \
+            -selected-row 0 \
+            -p "󰹑  Screenshot" \
+            -mesg "grimblast + satty" \
+            -theme "$theme_dir/screenshot.rasi" || true
+)"
 
-shotwin () {
-	sleep 0.5 && grimblast --notify copysave active "$file"
-}
-
-shotarea () {
-  sleep 0.5 && grimblast --notify copysave area "$file"
-}
-
-if [[ ! -d "$dir" ]]; then
-	mkdir -p "$dir"
-fi
-
-# Variable passed to rofi
-options="$screen\n$area\n$window\n$infive\n$inten"
-
-chosen="$(echo -e "$options" | $rofi_command -p 'Take A Shot' -dmenu -selected-row 0)"
-case $chosen in
-    $screen)
-		shotnow
+case "$chosen" in
+    0)
+        sleep 0.35
+        capture_area_satty
         ;;
-    $area)
-		shotarea
+    1)
+        sleep 0.35
+        grimblast --notify "${freeze_args[@]}" copy area
         ;;
-    $window)
-		shotwin
-		;;
-    $infive)
-		shot5
-		;;
-    $inten)
-		shot10
+    2)
+        sleep 0.35
+        grimblast --notify copysave active "$file"
+        ;;
+    3)
+        sleep 0.35
+        grimblast --notify copysave screen "$file"
+        ;;
+    4)
+        countdown 5
+        capture_area_satty
         ;;
 esac
-
