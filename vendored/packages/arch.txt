@@ -27,7 +27,7 @@ btop
 btrfs-progs
 burpsuite
 cava
-ckan
+ckan-bin
 clang
 cmake
 cronie
@@ -80,7 +80,7 @@ grim
 happ-desktop-bin
 hashcat
 helvum
-howdy
+howdy-bin
 hub
 hugo
 hyprcursor
@@ -110,7 +110,7 @@ jdk21-temurin
 jdk8-temurin
 jellyfin-media-player
 john
-joplin-desktop
+joplin-bin
 kicad
 kicad-library
 kicad-library-3d
@@ -143,7 +143,6 @@ nano
 nautilus
 nautilus-admin-gtk4
 nautilus-image-converter
-nautilus-open-any-terminal
 ncdu
 neovim
 network-manager-applet
@@ -169,7 +168,7 @@ pamixer
 papirus-icon-theme
 pass
 phinger-cursors
-picotool
+picotool-bin
 pipewire
 pipewire-alsa
 pipewire-pulse
