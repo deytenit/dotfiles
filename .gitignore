@@ -182,9 +182,6 @@ assets/**
 .config/fastfetch/**
 !.config/fastfetch/**/*
 
-!.config/cava
-.config/cava/**
-!.config/cava/**/*
 
 !.config/lazygit
 .config/lazygit/**

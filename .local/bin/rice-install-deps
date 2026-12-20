@@ -21,7 +21,6 @@ OFFICIAL_PKGS=(
     zoxide
     btop
     atuin
-    cava
     bluetui
     impala
     wiremix
@@ -189,7 +188,11 @@ install_fish_plugins() {
 }
 
 detect_howdy_pam_line() {
-    if [[ -f /lib/security/pam_howdy.so ]]; then
+    if [[ -f /lib/security/howdy/pam_howdy.so ]]; then
+        printf 'auth sufficient /lib/security/howdy/pam_howdy.so'
+    elif [[ -f /usr/lib/security/howdy/pam_howdy.so ]]; then
+        printf 'auth sufficient /usr/lib/security/howdy/pam_howdy.so'
+    elif [[ -f /lib/security/pam_howdy.so ]]; then
         printf 'auth sufficient /lib/security/pam_howdy.so'
     elif [[ -f /usr/lib/security/pam_howdy.so ]]; then
         printf 'auth sufficient /usr/lib/security/pam_howdy.so'

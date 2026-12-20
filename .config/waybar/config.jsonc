@@ -180,12 +180,6 @@
         "tooltip": true,
         "tooltip-icon-size": 18
       }
-    ],
-    "ignore": [
-      {
-        "type": "audio-in",
-        "name": "cava"
-      }
     ]
   },
 
@@ -195,17 +189,10 @@
     "spacing": 10
   },
 
-  // Media (Cava visualizer + native MPRIS + WirePlumber audio)
+  // Media (native MPRIS + WirePlumber audio)
   "group/media": {
     "orientation": "inherit",
-    "modules": ["custom/cava", "mpris", "group/audio"]
-  },
-  "custom/cava": {
-    "format": "{}",
-    "exec": "$HOME/.config/waybar/scripts/waybar-cava.sh",
-    "exec-if": "command -v cava >/dev/null 2>&1",
-    "hide-empty-text": true,
-    "tooltip": false
+    "modules": ["mpris", "group/audio"]
   },
   "mpris": {
     "format": "{player_icon} {dynamic}",

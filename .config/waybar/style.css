@@ -243,12 +243,6 @@ separator {
   background: @base;
 }
 
-#media #custom-cava {
-  padding: 0 8px 0 10px;
-  color: @violet;
-  letter-spacing: 1px;
-}
-
 #media #mpris {
   padding: 0 10px;
   transition: background 250ms ease, color 250ms ease;

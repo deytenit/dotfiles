@@ -26,7 +26,6 @@ brightnessctl
 btop
 btrfs-progs
 burpsuite
-cava
 ckan-bin
 clang
 cmake
