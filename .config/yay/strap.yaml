@@ -1,0 +1,7 @@
+name: yay
+category: System
+description: Remove build-only dependencies and clean build files after every AUR install
+platforms:
+  linux:
+    copy:
+      - [config.json, ~/.config/yay/config.json]

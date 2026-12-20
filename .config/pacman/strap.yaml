@@ -1,0 +1,7 @@
+name: Pacman and AUR
+category: System
+description: Per-user makepkg overrides and yay build-cleanup defaults
+platforms:
+  linux:
+    link:
+      - [makepkg.conf, ~/.config/pacman/makepkg.conf]

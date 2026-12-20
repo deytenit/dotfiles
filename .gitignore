@@ -98,6 +98,10 @@ assets/**
 !.config/ghostty/**
 !.config/gtk/
 !.config/gtk/**/*
+!.config/pacman/
+!.config/pacman/**/*
+!.config/yay/
+!.config/yay/**/*
 
 ## XDG desktop portal
 !.config/xdg-desktop-portal
