@@ -29,8 +29,6 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.lang.markdown" },
     -- linting
     { import = "lazyvim.plugins.extras.linting.eslint" },
-    -- ui
-    { import = "lazyvim.plugins.extras.ui.smear-cursor" },
     -- util
     { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
     -- import/override with your plugins
