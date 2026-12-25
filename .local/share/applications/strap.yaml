@@ -1,0 +1,10 @@
+name: Neovim desktop entry
+category: Editor
+description: Desktop entry for opening text files in Neovim via terminal
+platforms:
+  linux:
+    link:
+      - org.neovim.nvim.desktop
+    hooks:
+      post:
+        - 'if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database "$HOME/.local/share/applications"; fi'

@@ -1,0 +1,55 @@
+#!/bin/bash
+set -euo pipefail
+
+args=()
+use_sudoedit=false
+for arg in "$@"; do
+  if [[ "$arg" == admin://* ]]; then
+    use_sudoedit=true
+    decoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.unquote(urllib.parse.urlsplit(sys.argv[1]).path))' "$arg")"
+    args+=("$decoded")
+  elif [[ "$arg" == file://* ]]; then
+    decoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.unquote(urllib.parse.urlsplit(sys.argv[1]).path))' "$arg")"
+    args+=("$decoded")
+  else
+    args+=("$arg")
+  fi
+done
+
+term_bin="${TERMINAL:-}"
+if [[ -z "$term_bin" ]] || ! command -v "$term_bin" >/dev/null 2>&1; then
+  for candidate in ghostty alacritty foot kitty wezterm gnome-terminal ptyxis konsole x-terminal-emulator; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      term_bin="$candidate"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$term_bin" ]]; then
+  echo "Error: No terminal emulator found" >&2
+  exit 1
+fi
+
+if ((${#args[@]} > 0)); then
+  if [[ "$use_sudoedit" == true ]]; then
+    nvim_cmd=(env SUDO_EDITOR=nvim sudoedit -- "${args[@]}")
+  else
+    nvim_cmd=(nvim -- "${args[@]}")
+  fi
+else
+  nvim_cmd=(nvim)
+fi
+
+term_name="$(basename "$term_bin")"
+case "$term_name" in
+  wezterm)
+    exec "$term_bin" start -- "${nvim_cmd[@]}"
+    ;;
+  ptyxis)
+    exec "$term_bin" -- "${nvim_cmd[@]}"
+    ;;
+  *)
+    exec "$term_bin" -e "${nvim_cmd[@]}"
+    ;;
+esac

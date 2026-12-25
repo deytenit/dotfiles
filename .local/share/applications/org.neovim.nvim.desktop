@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Neovim
+GenericName=Text Editor
+Comment=Edit text files in Neovim
+TryExec=nvim
+Exec=nvim-open %U
+Terminal=false
+Type=Application
+Keywords=Text;editor;nvim;
+Icon=nvim
+Categories=Utility;TextEditor;
+StartupNotify=false
+MimeType=text/plain;text/english;text/markdown;text/csv;text/tab-separated-values;text/html;text/css;text/javascript;text/xml;text/x-yaml;text/x-shellscript;text/x-python;text/x-rust;text/x-go;text/x-lua;text/x-makefile;text/x-c;text/x-c++;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-java;text/x-patch;text/x-log;text/x-ini;text/x-tex;text/x-pascal;text/x-tcl;text/x-moc;application/yaml;application/x-yaml;application/json;application/toml;application/xml;application/javascript;application/x-shellscript;application/x-sql;

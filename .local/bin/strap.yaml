@@ -10,4 +10,5 @@ platforms:
       - deytefiles
   linux:
     link:
+      - nvim-open
       - rice-install-deps
