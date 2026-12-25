@@ -15,6 +15,7 @@ return {
       },
       on_highlights = function(hl, c)
         hl.CursorLineNr = { fg = c.blue, bold = true }
+        hl.LspInlayHint = { fg = c.dark3, bg = "NONE" }
       end,
     },
   },

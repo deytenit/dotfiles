@@ -6,6 +6,7 @@ vim.opt.backup = false
 vim.opt.exrc = true
 vim.opt.wrap = false
 vim.opt.mouse = ""
+vim.o.winborder = "rounded"
 
 vim.g.autoformat = false
 
