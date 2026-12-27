@@ -4,8 +4,8 @@
     "logo": {
         "source": "arch",
         "color": {
-            "1": "#5F9EFB",
-            "2": "#837FFA"
+            "1": "#66A4FF",
+            "2": "#908DFF"
         },
         "padding": {
             "top": 0,
@@ -17,33 +17,33 @@
         "separator": " ",
         "color": {
             "keys": "#888888",
-            "title": "#5F9EFB"
+            "title": "#66A4FF"
         }
     },
     "modules": [
         {
             "type": "custom",
             "key": "╭────────────╮",
-            "keyColor": "#5F9EFB"
+            "keyColor": "#66A4FF"
         },
         {
             "type": "title",
-            "key": "│ {#38;2;95;158;251}󰣇 host     {#keys}│",
-            "format": "{#38;2;95;158;251}{user-name}{#38;2;136;136;136}@{#38;2;131;127;250}{host-name}"
+            "key": "│ {#38;2;102;164;255}󰣇 host     {#keys}│",
+            "format": "{#38;2;102;164;255}{user-name}{#38;2;136;136;136}@{#38;2;144;141;255}{host-name}"
         },
         {
             "type": "os",
-            "key": "│ {#38;2;131;127;250} os       {#keys}│",
+            "key": "│ {#38;2;144;141;255} os       {#keys}│",
             "format": "{pretty-name} ({arch})"
         },
         {
             "type": "kernel",
-            "key": "│ {#38;2;69;182;203} kernel   {#keys}│",
+            "key": "│ {#38;2;63;196;220} kernel   {#keys}│",
             "format": "{release}"
         },
         {
             "type": "wm",
-            "key": "│ {#38;2;95;158;251} wm       {#keys}│",
+            "key": "│ {#38;2;102;164;255} wm       {#keys}│",
             "format": "{pretty-name} ({protocol-name})"
         },
         {
@@ -53,13 +53,13 @@
         },
         {
             "type": "terminal",
-            "key": "│ {#38;2;249;219;22} terminal {#keys}│",
+            "key": "│ {#38;2;242;216;77} terminal {#keys}│",
             "format": "{pretty-name}{?version} {version}{?}"
         },
         {
             "type": "custom",
             "key": "├────────────┤",
-            "keyColor": "#5F9EFB"
+            "keyColor": "#66A4FF"
         },
         {
             "type": "cpu",
@@ -73,7 +73,7 @@
         },
         {
             "type": "memory",
-            "key": "│ {#38;2;131;127;250} memory   {#keys}│",
+            "key": "│ {#38;2;144;141;255} memory   {#keys}│",
             "format": "{used} / {total} ({percentage})"
         },
         {
@@ -83,23 +83,23 @@
         },
         {
             "type": "display",
-            "key": "│ {#38;2;69;182;203}󰍹 display  {#keys}│",
+            "key": "│ {#38;2;63;196;220}󰍹 display  {#keys}│",
             "format": "{width}x{height} @ {refresh-rate}Hz"
         },
         {
             "type": "custom",
             "key": "├────────────┤",
-            "keyColor": "#837FFA"
+            "keyColor": "#908DFF"
         },
         {
             "type": "custom",
-            "key": "│ {#38;2;95;158;251} rainby   {#keys}│",
-            "format": "{#38;2;253;135;108}●  {#38;2;250;164;37}●  {#38;2;249;219;22}●  {#38;2;182;209;103}●  {#38;2;69;182;203}●  {#38;2;95;158;251}●  {#38;2;131;127;250}●"
+            "key": "│ {#38;2;102;164;255} rainby   {#keys}│",
+            "format": "{#38;2;253;135;108}●  {#38;2;250;164;37}●  {#38;2;242;216;77}●  {#38;2;182;209;103}●  {#38;2;63;196;220}●  {#38;2;102;164;255}●  {#38;2;144;141;255}●"
         },
         {
             "type": "custom",
             "key": "╰────────────╯",
-            "keyColor": "#837FFA"
+            "keyColor": "#908DFF"
         }
     ]
 }

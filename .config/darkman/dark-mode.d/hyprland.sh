@@ -28,7 +28,7 @@ fi
 
 [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] || exit 0
 
-hyprctl keyword general:col.active_border "rgba(5F9EFBFF) rgba(837FFAFF) 45deg" >/dev/null 2>&1 || true
+hyprctl keyword general:col.active_border "rgba(66A4FFFF) rgba(908DFFFF) 45deg" >/dev/null 2>&1 || true
 hyprctl keyword general:col.inactive_border "rgba(4F4F4FCC)" >/dev/null 2>&1 || true
-hyprctl keyword decoration:glow:color "rgba(5F9EFB99) rgba(837FFA99) 45deg" >/dev/null 2>&1 || true
+hyprctl keyword decoration:glow:color "rgba(66A4FF99) rgba(908DFF99) 45deg" >/dev/null 2>&1 || true
 hyprctl keyword decoration:shadow:color "rgba(262626CC)" >/dev/null 2>&1 || true

@@ -48,9 +48,9 @@
       "first-day-of-week": 1,
       "on-scroll": 1,
       "format": {
-        "months": "<span color='#5F9EFB'><b>{}</b></span>",
+        "months": "<span color='#66A4FF'><b>{}</b></span>",
         "days": "<b>{}</b>",
-        "weeks": "<span color='#45B6CB'><b>W{}</b></span>",
+        "weeks": "<span color='#3FC4DC'><b>W{}</b></span>",
         "weekdays": "<span color='#FB9B3C'><b>{}</b></span>",
         "today": "<span color='#FD876C'><b><u>{}</u></b></span>"
       }
