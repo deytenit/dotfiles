@@ -1,7 +1,6 @@
 return {
   {
     "folke/snacks.nvim",
-    event = "VimEnter",
     opts = function(_, opts)
       local header = [[
  __ __  ____  __ __  ____   ____  __    __  __    __ 
@@ -42,7 +41,9 @@ return {
       },
       {
         "<leader>sG",
-        LazyVim.pick("live_grep", { cwd = vim.fn.expand("%:p:h") }),
+        function()
+          LazyVim.pick("live_grep", { cwd = vim.fn.expand("%:p:h") })()
+        end,
         desc = "Grep (cwd)"
       },
       {
@@ -52,12 +53,16 @@ return {
       },
       {
         "<leader>fF",
-        LazyVim.pick("files", { cwd = vim.fn.expand("%:p:h") }),
+        function()
+          LazyVim.pick("files", { cwd = vim.fn.expand("%:p:h") })()
+        end,
         desc = "Find Files (cwd)"
       },
       {
         "<leader><space>",
-        LazyVim.pick("files", { cwd = vim.fn.expand("%:p:h") }),
+        function()
+          LazyVim.pick("files", { cwd = vim.fn.expand("%:p:h") })()
+        end,
         desc = "Find Files (cwd)"
       },
     },

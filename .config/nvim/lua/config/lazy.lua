@@ -15,7 +15,6 @@ require("lazy").setup({
     -- coding
     { import = "lazyvim.plugins.extras.coding.blink" },
     { import = "lazyvim.plugins.extras.coding.luasnip" },
-    { import = "lazyvim.plugins.extras.coding.mini-comment" },
     { import = "lazyvim.plugins.extras.coding.mini-surround" },
     -- editor
     { import = "lazyvim.plugins.extras.editor.harpoon2" },
