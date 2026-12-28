@@ -2,6 +2,8 @@ return {
   {
     "folke/snacks.nvim",
     opts = function(_, opts)
+      opts.styles = vim.tbl_deep_extend("keep", opts.styles or {}, require("rainby.groups.snacks").styles)
+
       local header = [[
  __ __  ____  __ __  ____   ____  __    __  __    __ 
 |  |  ||    ||  |  ||    | /    ||  |__|  ||  |__|  |
