@@ -62,6 +62,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("sh -c 'command -v swayosd-server >/dev/null 2>&1 && swayosd-server'")
     hl.exec_cmd("sh -c 'command -v hyprsunset >/dev/null 2>&1 && hyprsunset'")
     hl.exec_cmd("sh -c 'command -v vicinae >/dev/null 2>&1 && vicinae server'")
+    hl.exec_cmd("sh -c 'command -v handy >/dev/null 2>&1 && handy --start-hidden'")
     hl.exec_cmd("sh -c 'command -v hyprpm >/dev/null 2>&1 && hyprpm reload -n'")
 
     hl.exec_cmd("hypridle & hyprpaper")
@@ -338,6 +339,7 @@ local rice_menu  = "sh -c 'if [ -x \"" .. home .. "/.config/rofi/bin/rice-menu\"
 local powermenu  = "bash \"" .. home .. "/.config/rofi/bin/powermenu\""
 local screenshot = "bash \"" .. home .. "/.config/rofi/bin/screenshot\""
 local notif_cc   = "sh -c 'if command -v swaync-client >/dev/null 2>&1; then swaync-client -t -sw; elif command -v dunstctl >/dev/null 2>&1; then dunstctl history-pop; fi'"
+local dictation  = "sh -c 'command -v handy >/dev/null 2>&1 && exec handy --toggle-transcription'"
 
 -- App Launchers & Window Management
 hl.bind(mainMod .. " + Q",         hl.dsp.exec_cmd(terminal))
@@ -442,6 +444,9 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- Color picker
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprpicker -a"))
+
+-- Voice dictation (Handy, when installed)
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(dictation))
 
 -- Screenshots (grimblast -> satty annotation when installed, else grimblast copysave)
 hl.bind("print",         hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/screenshot.sh screen"))

@@ -1,0 +1,7 @@
+name: Handy
+category: Desktop
+description: Copy portable Handy speech-to-text defaults while preserving local settings
+platforms:
+  linux:
+    copy:
+      - [settings_store.base.json, ~/.local/share/com.pais.handy/settings_store.json]
