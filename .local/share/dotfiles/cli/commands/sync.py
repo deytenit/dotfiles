@@ -6,6 +6,7 @@ from datetime import datetime
 from .base import BaseCommand
 from ..logger import log_info, log_success, log_error, log_warning
 from ..git_ops import GitRepository
+from ..sync_guard import SyncBlocked, SyncGuard, load_terms
 from packages import sync_packages
 
 
@@ -17,10 +18,10 @@ class SyncCommand(BaseCommand):
         Execute sync command.
         
         This command:
-        1. Adds all changes
+        1. Checks and stages all changes
         2. Commits with timestamp
         3. Pulls with rebase
-        4. Pushes to remote
+        4. Checks outgoing commits and pushes to remote
         5. Sends notification about the result
         
         Returns:
@@ -36,6 +37,14 @@ class SyncCommand(BaseCommand):
             
             # Get current branch
             branch = repo.get_current_branch()
+            terms = load_terms()
+            guard = SyncGuard(repo.repo_root, terms) if terms else None
+            if guard:
+                if branch in ("HEAD", "unknown"):
+                    raise SyncBlocked("Check out a branch before syncing.")
+                guard.check_text(branch, "branch name")
+            else:
+                log_warning("No local blocked-terms file. Sync checks are disabled.")
             log_info(f"Current branch: {branch}")
             
             # Export installed OS packages
@@ -58,14 +67,16 @@ class SyncCommand(BaseCommand):
                 )
                 return 0
             
-            # Stage all changes
-            log_info("Staging changes...")
-            repo.add_all()
-            
-            # Create commit message with timestamp
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             commit_message = getattr(self.args, 'message', None) or f"auto-sync: {timestamp}"
-            
+            if guard:
+                preview = guard.preview(commit_message)
+
+            log_info("Staging changes...")
+            repo.add_all()
+            if guard:
+                guard.verify_index(preview)
+
             log_info(f"Committing with message: {commit_message}")
             repo.commit(commit_message)
             
@@ -93,10 +104,10 @@ class SyncCommand(BaseCommand):
                     # If not a conflict but still failed
                     log_warning("Pull failed, but continuing with push...")
             
-            # Push changes
+            revision = guard.outgoing() if guard else None
             log_info(f"Pushing changes to origin/{branch}...")
             force = getattr(self.args, 'force', False)
-            repo.push('origin', branch, force=force)
+            repo.push('origin', branch, force=force, revision=revision)
             
             log_success("Dotfiles synced successfully!")
             
@@ -108,7 +119,11 @@ class SyncCommand(BaseCommand):
             
             return 0
             
-        except subprocess.CalledProcessError as e:
+        except SyncBlocked as error:
+            log_error(f"Sync stopped. {error}")
+            self.notify("Deytefiles Sync Stopped", "Check local sync rules and files.", success=False)
+            return 1
+        except subprocess.CalledProcessError:
             error_msg = "Sync failed. Check the logs for details."
             log_error(error_msg)
             self.notify(

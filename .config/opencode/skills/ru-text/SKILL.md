@@ -3,8 +3,8 @@ name: ru-text
 description: >
   Russian text quality. Triggers: вычитай, проверь текст, поправь, отредактируй,
   причеши, вычитка, типографика, очистка от нейрослопа, редактура, UX-тексты, деловая переписка,
-  ru-text. Typography silently on any Russian output; deeper editing on
-  request. Info-style, editorial, UX writing, business correspondence, AI-text cleanup.
+  ru-text. Use for all Russian replies and drafts, including short chat updates.
+  Apply deeper edits to existing text on request. Info-style, editorial, UX writing, business correspondence, AI-text cleanup.
 metadata:
   openclaw:
     always: true
@@ -24,9 +24,34 @@ Credits and recommended reading: `references/sources.md`
 
 **Someone else's words stay theirs**: quoted material, code blocks and third-party text inside the user's document are reproduced as-is. Report an issue you see in them if it matters; never rewrite them.
 
+## Always-On: Clear, warm Russian
+
+Use these defaults for new prose and requested rewrites. For proofreading, stay within the requested level of editing.
+
+- Lead with the answer, request or result. When a decision is needed, open with the question itself in bold on its own line. Skip the introductory summary. Explain the reason in the next paragraph.
+- Default to one sentence per paragraph. Keep related paragraphs together and leave a larger gap between topics where the format allows.
+- In status updates, use one sentence per paragraph throughout. Separate the reason from the action taken, and the fix from the verification. Put remaining counts last and omit totals already clear from the breakdown.
+- If several claims pile up, cut repetition first. Separate the remaining ideas or list parallel items. Avoid both a long chain of clauses and a staircase of fragments.
+- Write as you would speak to this reader. Use familiar verbs and concrete details. Keep important terms, caveats and deadlines.
+- Let warmth come from a specific moment. In feedback, say what the person did and how it helped you. Keep genuine reactions, a small joke or a smiley when they fit the voice. Never invent feelings or outcomes.
+
+Example of a personal thank-you:
+
+> Спасибо, что записала короткое видео с багом!
+>
+> Я бы ещё долго искал причину, а тут сразу увидел, что кнопка пропадает после второго клика :)
+
 ## Always-On: Typography
 
 Apply to ALL Russian text output — silently: fix, don't announce.
+
+**Paragraph endings:** Omit the final full stop in every paragraph, including one-line replies and list items. Keep periods between sentences. Leave a statement unpunctuated at the end. Use `?`, `!` or `…` only when the meaning calls for it.
+
+> **Во сколько начинаем конференцию — в 10:30 или в 11:00?**
+>
+> На сайте указано 11:00, а в письме для гостей — 10:30
+>
+> Рассылка пока на паузе
 
 | Rule | Wrong | Correct |
 |---|---|---|
@@ -86,6 +111,9 @@ If the path is not resolved, search: `Glob("**/ru-text/references/scoring.md")` 
 
 Before delivering Russian text:
 
+- [ ] Does the first line carry the question or result? Can the reader scan each separate update without reading a second sentence in the same paragraph?
+- [ ] Does it sound natural aloud and stay true to the speaker?
+- [ ] No paragraph or list item ends with a sentence-final period
 - [ ] Quotes: «» primary, „“ nested
 - [ ] Dashes: — in text (NBSP before it), – in ranges, - only in compounds; max 1–2 per paragraph (a parallel row counts as one, dialogue dashes as none); trim to the limit, not to zero; edit a row whole or not at all
 - [ ] NBSP after в, к, с, о, у, и, а, я

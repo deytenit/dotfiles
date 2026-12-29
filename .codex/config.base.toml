@@ -137,10 +137,6 @@ name = "openai-templates:artifact-template-project-kickoff"
 enabled = false
 
 [[skills.config]]
-name = "openai-templates:artifact-template-project-tracker"
-enabled = false
-
-[[skills.config]]
 name = "openai-templates:artifact-template-sales-pipeline"
 enabled = false
 

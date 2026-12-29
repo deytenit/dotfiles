@@ -29,6 +29,13 @@ if test -d $FNM_HOME
 end
 # fnm end
 
+# cargo
+set -gx CARGO_HOME "$HOME/.cargo/bin"
+if test -d $CARGO_HOME
+  set -gx PATH "$CARGO_HOME" $PATH
+end
+# cargo end
+
 # local
 if not contains $HOME/.local/bin $PATH
     set -gx PATH $HOME/.local/bin $PATH

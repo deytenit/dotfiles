@@ -226,7 +226,15 @@ platforms:
 
 ### Deployment Harness Example
 
-The Agent Harness is split into independently selectable straps. For a Codex setup, choose **Shared skills**, **Shared instructions**, and **Codex agents** during interactive bootstrap.
+The [agent catalog](.config/opencode/skills/README.md) contains fifteen workflow commands, two text utilities and the explicit-only joke skill `vibe-review`. Choose **Shared skills** and **Shared instructions** in interactive bootstrap. The former installs 18 directory links and four shared file links at each of five destinations. The latter copies four instruction files, replacing previous versions. The **Codex agents** strap is optional.
+
+Keep project details in `~/.agents/profiles/<name>/PROFILE.md` and private specialists in its sibling `skills/` directory. Start with `$setup` to preview a profile or use general commands without one. A read-only `$dispatch` needs a confirmed task source. Installation starts no task, schedule or publishing workflow.
+
+#### Upgrade and rollback
+
+1. Stop new runs and reconcile outstanding work. Save the original source revision and local changes, each affected link target and the exact instruction bytes. Check for collisions before confirming the plan. Preserve unrelated links and directories, including third-party skills with retired names.
+2. Before retiring a private specialist, confirm its destination with the user and verify a byte-identical profile copy. Leave the existing installation in place until that is done. Review the selected plan, then check every installed link and instruction copy. The installer leaves obsolete links in place. Remove only links still pointing to the verified retired source.
+3. For rollback, stop new launches and check pending effects first. Compare each installed target with the recorded result. Restore only unchanged managed entries and the corresponding sources. Keep both versions on a conflict. Reconcile current tasks and PRs before allowing any previous controller to write again.
 
 ### Joplin knowledge partner
 
@@ -244,7 +252,7 @@ The token prompt is hidden. Use `--port PORT` if Joplin displays a different por
 
 Credentials live in `~/.config/joplin-agent/server.json`; notebook rules, hierarchy paths, and tool switches live in `~/.config/joplin-agent/policy.json`. Both files are private (0600), in a private directory (0700), outside this repository. Examples live in [.local/share/joplin-agent/examples](.local/share/joplin-agent/examples). `setup --profile` explicitly replaces the policy with that preset; keep custom policies by omitting this option. `joplin-agent context` shows only nonsecret scope and hierarchy information.
 
-The `--hierarchy` option prepares **Agent Inbox**, **Projects**, **Areas**, **Reference**, and **Archive** under the existing chosen root. Existing content is preserved. Agents can create deeper notebooks for meaningful content and can propose approved inbox triage. Custom paths can be set in the private policy before rerunning `setup --hierarchy`.
+The `--hierarchy` option prepares **Agent Inbox**, **Projects**, **Areas**, **Reference**, and **Archive** under the existing chosen root. Existing content is preserved. This optional hierarchy does not activate automatic report capture. Select the notebook in a local profile. When the service cannot guarantee a version-conditional edit, review the proposed diff instead. Custom paths can be set in the private policy before rerunning `setup --hierarchy`.
 
 For a narrower scope, use an anchored rule such as `["/Work/Agent Inbox"]` and place all hierarchy destinations inside that subtree. Create that scope root in Joplin first. Its existing ancestors may be resolved during setup, but only descendants of the existing scope root can be created automatically; notes outside that subtree remain inaccessible.
 
@@ -279,7 +287,7 @@ The MCP tests use a synthetic loopback Clipper service, never your notes. Upgrad
 
 ### Optional local project documentation search
 
-[QMD](https://github.com/tobi/qmd) is optional. Bootstrap uses the shared instructions to tell agents when to use it and installs no QMD dependencies. On a machine with QMD already installed, register the documentation roots you choose:
+[QMD](https://github.com/tobi/qmd) is optional. Select the relevant project collection in local profile instructions. Bootstrap installs no QMD dependencies. On a machine with QMD already installed, register the documentation roots you choose:
 
 ```sh
 qmd collection add /path/to/project/docs --name project-docs
@@ -299,7 +307,9 @@ Press `Alt+o`, then `w` to open the Session Manager. Press `Alt+o`, then `i` to 
 
 The previous WASM plugin, bridge and Codex hooks are kept for reference. The layouts no longer load the plugin and the bridge only publishes when the plugin is loaded in the current session.
 
-The **Shared skills** strap links the portable catalog from `.config/opencode/skills/` into each client’s global skills directory. To migrate an existing installation to this catalog alone, move the existing skill directories to a backup before bootstrapping. Antigravity uses `~/.gemini/config/skills`; archive an older `~/.gemini/skills` deployment as well. Cursor personal skills use `~/.cursor/skills`; leave `~/.cursor/skills-cursor` untouched because Cursor manages that directory. The **Codex configuration** strap seeds new installations. Existing local configuration is preserved.
+### Harness destinations
+
+The **Shared skills** strap links individual entries from `.config/opencode/skills/`. Leave client-managed directories untouched. The **Codex configuration** strap seeds new installations and preserves existing local configuration.
 
 | Strap | Destinations |
 | --- | --- |
@@ -338,14 +348,24 @@ deytefiles sync -f                   # Force push (--force-with-lease)
 deytefiles sync -q                   # Quiet mode (no notifications)
 ```
 
-This command:
+Sync stages and commits the current changes, pulls with rebase and pushes to origin.
+A conflict aborts the rebase. Use `-q` to suppress desktop notifications.
 
-1. Stages all changes (`git add -A`)
-2. Creates a commit (with timestamp or custom message)
-3. Pulls with rebase from origin
-4. Pushes changes to remote
-5. Handles conflicts gracefully
-6. Sends a completion notification
+To check for private terms, keep a UTF-8 file at `~/.config/deytefiles/blocked-terms.txt` outside the repository.
+Each line matches a literal substring regardless of case. Prefix a word with `=` to match it alone.
+Letters, digits, underscores and hyphens are part of a word. Blank lines and lines starting with `#` are ignored.
+
+```text
+# Example local rules
+private.example
+=sampleteam
+```
+
+With this file present, sync checks the branch, message, paths and text in a temporary Git index before staging.
+After rebase it checks each outgoing commit, including intermediate versions, and pushes only the checked revision.
+A match stops sync even with `-f` or `-q`. A blocked push leaves local commits intact.
+An empty or unreadable list stops sync. A missing list disables checks with a warning.
+Binary contents, submodule contents and direct Git commands are outside this check.
 
 ### Options
 

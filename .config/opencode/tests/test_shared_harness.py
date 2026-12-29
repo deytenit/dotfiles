@@ -17,38 +17,13 @@ import yaml_parser  # noqa: E402
 
 
 PORTABLE_SKILLS = {
-    "all-green",
-    "brainstorming",
-    "continuous-driven-development",
-    "finishing-a-development-branch",
-    "grill-me",
-    "grilling",
-    "handoff",
-    "receiving-code-review",
-    "requesting-code-review",
-    "research",
-    "review-changes",
-    "ru-text",
-    "solve",
-    "subagent-driven-development",
-    "systematic-debugging",
-    "to-questionnaire",
-    "verification-before-completion",
-    "vibe-review",
-    "writing-plans",
-    "writing-skills",
+    "author", "debug", "deliver", "design", "dispatch", "grill", "handoff",
+    "implement", "learn", "plan", "refine", "research", "review", "ru-text",
+    "setup", "solve", "to-questionnaire", "vibe-review",
 }
+SHARED = {"artifact-policy.md", "agent-workflow.md", "profiles.py", "state.py"}
+ARTIFACT_PRODUCERS = PORTABLE_SKILLS - {"grill", "ru-text", "setup", "vibe-review"}
 
-ARTIFACT_PRODUCERS = {
-    "brainstorming",
-    "finishing-a-development-branch",
-    "handoff",
-    "research",
-    "solve",
-    "subagent-driven-development",
-    "to-questionnaire",
-    "writing-plans",
-}
 
 DISALLOWED_SKILL_PATTERNS = {
     "named VCS": re.compile(
@@ -66,8 +41,10 @@ DISALLOWED_SKILL_PATTERNS = {
 }
 
 PRIVATE_BUNDLE_PATTERNS = {
-    "absolute home path": re.compile(r"/home/[A-Za-z0-9._-]+"),
-    "private skill group": re.compile(r"skills/(?:direct|infra)"),
+    "absolute home path": re.compile(r"/(?:home|Users)/[A-Za-z0-9._-]+"),
+    "provider binding": re.compile(r"(?i)\b(?:joplin|qmd)\b"),
+    "private service": re.compile(r"(?i)\b[\w.-]+\.(?:internal|corp|intranet)\b"),
+    "task identifier": re.compile(r"\b[A-Z][A-Z0-9_]{2,}-\d{4,}\b"),
 }
 
 
@@ -92,6 +69,8 @@ class SharedHarnessTest(unittest.TestCase):
         skill_entries = [
             ("skills/_shared/artifact-policy.md", "_shared/artifact-policy.md"),
             ("skills/_shared/agent-workflow.md", "_shared/agent-workflow.md"),
+            ("skills/_shared/profiles.py", "_shared/profiles.py"),
+            ("skills/_shared/state.py", "_shared/state.py"),
             *[(f"skills/{name}", name) for name in sorted(PORTABLE_SKILLS)],
         ]
         skill_targets = (
@@ -140,6 +119,7 @@ class SharedHarnessTest(unittest.TestCase):
             if entry.is_dir() and entry.name != "_shared"
         }
         self.assertEqual(actual, PORTABLE_SKILLS)
+        self.assertEqual({p.name for p in (SKILLS / "_shared").iterdir() if p.is_file()}, SHARED)
 
     def test_skill_frontmatter_matches_directory(self):
         for name in sorted(PORTABLE_SKILLS):
@@ -153,22 +133,32 @@ class SharedHarnessTest(unittest.TestCase):
 
     def test_skill_instructions_are_tool_neutral(self):
         failures = []
-        paths = [SKILLS / "_shared" / "agent-workflow.md"]
-        for name in sorted(PORTABLE_SKILLS):
-            paths.extend(sorted((SKILLS / name).rglob("*.md")))
+        paths = [AGENTS, *self.portable_files(), *sorted((ROOT / "tests/cases").glob("*.md"))]
         for path in paths:
             text = path.read_text(encoding="utf-8")
             for label, pattern in DISALLOWED_SKILL_PATTERNS.items():
                 if pattern.search(text):
-                    failures.append(f"{path.relative_to(SKILLS)}: {label}")
+                    failures.append(f"{path.relative_to(DOTFILES)}: {label}")
         self.assertEqual(failures, [])
 
+    def portable_files(self):
+        for folder in sorted(PORTABLE_SKILLS | {"_shared"}):
+            for path in (SKILLS / folder).rglob("*"):
+                self.assertFalse(path.is_symlink(), path)
+                if path.suffix in {".md", ".py", ".json", ".yaml", ".yml", ".toml", ".sh", ".txt"}:
+                    yield path
+
     def test_local_markdown_references_resolve(self):
-        for path in sorted(SKILLS.rglob("*.md")):
-            links = re.findall(r"\[[^]]+\]\(([^)]+\.md)\)", path.read_text(encoding="utf-8"))
+        for path in [SKILLS_README, *self.portable_files()]:
+            if path.suffix != ".md":
+                continue
+            links = re.findall(r"\[[^]]+\]\(([^)]+)\)", path.read_text(encoding="utf-8"))
             for link in links:
+                if link.startswith(("https://", "http://", "#", "mailto:")):
+                    continue
                 with self.subTest(path=path.relative_to(SKILLS), link=link):
-                    self.assertTrue((path.parent / link).resolve().is_file())
+                    target = (path.parent / link.partition("#")[0]).resolve()
+                    self.assertTrue(target.is_relative_to(SKILLS) and target.is_file(), target)
 
     def test_named_vcs_guard_catches_provider_assumptions(self):
         pattern = DISALLOWED_SKILL_PATTERNS["named VCS"]
@@ -185,12 +175,9 @@ class SharedHarnessTest(unittest.TestCase):
             ROOT / "opencode.jsonc",
             ROOT / "strap.yaml",
             SKILLS_README,
-            *sorted((SKILLS / "_shared").rglob("*.md")),
-            *[
-                path
-                for name in sorted(PORTABLE_SKILLS)
-                for path in sorted((SKILLS / name).rglob("*.md"))
-            ],
+            ROOT / "skills.strap.yaml",
+            *self.portable_files(),
+            *sorted((ROOT / "tests/cases").glob("*.md")),
             *sorted(AGENT_DIR.glob("*.toml")),
         ]
         failures = []
@@ -198,7 +185,7 @@ class SharedHarnessTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for label, pattern in PRIVATE_BUNDLE_PATTERNS.items():
                 if pattern.search(text):
-                    failures.append(f"{path.relative_to(ROOT)}: {label}")
+                    failures.append(f"{path.relative_to(DOTFILES)}: {label}")
         self.assertEqual(failures, [])
 
     def test_artifact_producers_use_shared_policy(self):
@@ -207,63 +194,45 @@ class SharedHarnessTest(unittest.TestCase):
                 text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
                 self.assertIn("../_shared/artifact-policy.md", text)
 
-    def test_grill_me_dependency_exists(self):
-        text = (SKILLS / "grill-me" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertTrue((SKILLS / "grilling" / "SKILL.md").is_file())
-        self.assertIn("grilling", text)
-
-    def test_brainstorming_is_user_invoked_and_transitions_to_planning(self):
-        text = (SKILLS / "brainstorming" / "SKILL.md").read_text(encoding="utf-8")
-        lowered = text.lower()
-        self.assertRegex(text, r"(?m)^description:\s*Use when\b")
-        self.assertIn("user explicitly requests", lowered)
-        self.assertIn("solve handoff", lowered)
-        self.assertIn("use `writing-plans`", text)
-
-    def test_skills_readme_documents_codex_workflow_and_credits(self):
-        text = SKILLS_README.read_text(encoding="utf-8")
-        lowered = text.lower()
-        self.assertIn("## codex workflow", lowered)
-        self.assertIn("~/.codex/agents", text)
-        for name in (
-            "`implementer`",
-            "`researcher`",
-            "`checker`",
-            "`solve`",
-            "`brainstorming`",
-            "`writing-plans`",
-            "`continuous-driven-development`",
-            "`subagent-driven-development`",
-            "`finishing-a-development-branch`",
-            "`requesting-code-review`",
-            "`verification-before-completion`",
-        ):
+    def test_knowledge_hooks_have_an_explicit_destination(self):
+        for name in ("solve", "debug", "research", "refine"):
             with self.subTest(name=name):
-                self.assertIn(name, text)
-        self.assertRegex(lowered, r"obra.{0,80}superpowers|superpowers.{0,80}obra")
-        self.assertIn("matt pocock", lowered)
+                self.assertIn("../learn/SKILL.md", self.skill_text(name))
+        self.assertIn("knowledge", AGENTS.read_text().lower())
+        self.assertIn("../author/SKILL.md", self.skill_text("learn"))
 
-    def test_development_execution_modes_are_canonical(self):
-        continuous_name = "continuous-driven-development"
-        subagent_name = "subagent-driven-development"
-        removed_name = "executing-plans"
-        self.assertTrue((SKILLS / continuous_name / "SKILL.md").is_file())
-        self.assertTrue((SKILLS / subagent_name / "SKILL.md").is_file())
-        self.assertFalse((SKILLS / removed_name).exists())
-        for path in sorted(SKILLS.rglob("*.md")):
-            with self.subTest(path=path.relative_to(SKILLS)):
-                self.assertNotIn(removed_name, path.read_text(encoding="utf-8"))
-        continuous = (SKILLS / continuous_name / "SKILL.md").read_text(encoding="utf-8")
-        subagent = (SKILLS / subagent_name / "SKILL.md").read_text(encoding="utf-8")
-        writing_plans = (SKILLS / "writing-plans" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertRegex(continuous, rf"(?m)^name:\s*{continuous_name}$")
-        self.assertIn("carried out inline", continuous)
-        self.assertNotIn("`implementer`", continuous)
-        self.assertRegex(subagent, rf"(?m)^name:\s*{subagent_name}$")
-        self.assertIn("`implementer`", subagent)
-        self.assertIn("`checker`", subagent)
-        self.assertIn(f"{subagent_name} for independent tasks", writing_plans)
-        self.assertIn(f"{continuous_name} for inline execution", writing_plans)
+    def test_credits_and_catalog_are_documented(self):
+        guide = SKILLS_README.read_text()
+        for name in PORTABLE_SKILLS:
+            with self.subTest(name=name):
+                self.assertIn(f"({name}/SKILL.md)", guide)
+        for attribution in ("obra/superpowers", "Matt Pocock", "talkstream/ru-text", "agent-runbooks/skills"):
+            self.assertIn(attribution, guide)
+        self.assertTrue((SKILLS / "ru-text/LICENSE").is_file())
+
+    def test_execution_routes_have_no_legacy_dependencies(self):
+        retired = {
+            "all-green", "brainstorming", "continuous-driven-development", "finishing-a-development-branch",
+            "grill-me", "grilling", "receiving-code-review", "requesting-code-review", "review-changes",
+            "subagent-driven-development", "systematic-debugging", "verification-before-completion",
+            "writing-plans", "writing-skills",
+        }
+        for path in self.portable_files():
+            refs = re.findall(r"(?:\$|`|\.\./)([a-z][a-z-]+)(?=`|/|\s|$)", path.read_text())
+            self.assertFalse(retired.intersection(refs), path)
+        self.assertIn("--batch", self.skill_text("grill"))
+        self.assertIn("inline", self.skill_text("implement"))
+        self.assertIn("independent", self.skill_text("implement"))
+
+    def test_vibe_review_requires_an_explicit_request(self):
+        skill = SKILLS / "vibe-review"
+        header = self.skill_text(skill.name).split("---", 2)[1]
+        self.assertIs(yaml_parser.safe_load(header)["disable-model-invocation"], True)
+        policy = yaml_parser.safe_load((skill / "agents/openai.yaml").read_text())["policy"]
+        self.assertIs(policy["allow_implicit_invocation"], False)
+        for path in self.portable_files():
+            if skill not in path.parents:
+                self.assertNotIn("vibe-review", path.read_text(), path)
 
     def test_codex_agent_manifests(self):
         expected = {
@@ -288,52 +257,38 @@ class SharedHarnessTest(unittest.TestCase):
 
     def test_solve_declares_autonomous_routes_and_manifest(self):
         text = self.skill_text("solve")
-        lowered = text.lower()
-        self.assertIn("../_shared/artifact-policy.md", text)
-        self.assertIn("finishing-a-development-branch", text)
-        self.assertIn("continuous-driven-development", text)
-        self.assertIn("brainstorming", text)
-        self.assertIn("subagent-driven-development", text)
-        self.assertIn("only `brainstorming`", lowered)
+        for name in ("design", "plan", "implement", "review", "deliver"):
+            self.assertIn(f"../{name}/SKILL.md", text)
+        self.assertIn("clarify", text)
+        self.assertIn("draft_confirmed", text)
         self.assertIn("manifest-schema.md", text)
         self.assertIn("environment-discovery.md", text)
         self.assertIn("routing.md", text)
 
-    def test_finishing_is_autonomous_state_finalization_only(self):
-        text = self.skill_text("finishing-a-development-branch")
-        lowered = text.lower()
-        self.assertIn("../_shared/artifact-policy.md", text)
-        self.assertIn("preservation", lowered)
-        self.assertIn("delivery", lowered)
-        self.assertIn("semantic", lowered)
-        self.assertIn("draft", lowered)
-        self.assertIn("unassigned", lowered)
-        self.assertIn("expected-state", lowered)
-        self.assertIn("does not run", lowered)
-        for forbidden in ("npm test", "cargo test", "pytest", "go test", "present options", "which option"):
-            self.assertNotIn(forbidden, lowered)
+    def test_delivery_preserves_the_publication_boundary(self):
+        delivery = self.skill_text("deliver")
+        self.assertIn("Never publish first", delivery)
+        self.assertIn("runs no project checks", delivery)
+        self.assertIn("expected_tip", delivery)
+        self.assertIn("pr_republish", delivery)
 
     def test_solve_references_are_direct_and_present(self):
         text = self.skill_text("solve")
         links = re.findall(r"\[[^]]+\]\(([^)]+\.md)\)", text)
         self.assertEqual(
             set(links),
-            {"manifest-schema.md", "environment-discovery.md", "routing.md", "../_shared/artifact-policy.md"},
+            {"manifest-schema.md", "environment-discovery.md", "routing.md", "../_shared/artifact-policy.md",
+             "../design/SKILL.md", "../plan/SKILL.md", "../implement/SKILL.md", "../review/SKILL.md",
+             "../deliver/SKILL.md", "../refine/timer.md", "../learn/SKILL.md"},
         )
         for link in links:
             self.assertTrue((SKILLS / "solve" / link).resolve().is_file())
 
-    def test_solve_handoffs_are_declared(self):
-        brainstorming = self.skill_text("brainstorming").lower()
-        planning = self.skill_text("writing-plans").lower()
-        continuous = self.skill_text("continuous-driven-development").lower()
-        subagent = self.skill_text("subagent-driven-development").lower()
-        self.assertIn("solve handoff", brainstorming)
-        self.assertIn("solve handoff", planning)
-        self.assertIn("solve handoff", continuous)
-        self.assertIn("solve handoff", subagent)
-        self.assertIn("return", continuous)
-        self.assertIn("return", subagent)
+    def test_design_delegates_details_without_approving(self):
+        design = self.skill_text("design")
+        self.assertIn("Давай дальше сам", design)
+        self.assertIn("Final approval is still pending", design)
+        self.assertIn("solve", self.skill_text("plan"))
 
     def test_solve_manifest_records_authority_identity_and_terminal_result(self):
         text = (SKILLS / "solve" / "manifest-schema.md").read_text(encoding="utf-8")
@@ -341,12 +296,11 @@ class SharedHarnessTest(unittest.TestCase):
         self.assertIn("- Branch-name derivation", text)
         self.assertIn("- Terminal result", text)
 
-    def test_silent_review_has_non_notifying_fallback(self):
-        finishing = self.skill_text("finishing-a-development-branch").lower()
+    def test_solve_forbids_public_fallback(self):
+        delivery = self.skill_text("deliver").lower()
         discovery = (SKILLS / "solve" / "environment-discovery.md").read_text(encoding="utf-8").lower()
-        for text in (finishing, discovery):
-            self.assertIn("non-draft", text)
-            self.assertIn("non-notifying", text)
+        self.assertIn("substitute a public pr for a draft", delivery)
+        self.assertIn("never substitute a public", discovery)
 
 
 if __name__ == "__main__":

@@ -1,17 +1,22 @@
-# Routing Rules
+# Choose a route from observed requirements
 
-## Evidence Before Routing
+- `simple` means bounded behavior and known checks. Use a short ordered plan.
+- `ordinary` means known outcomes across dependencies. Plan ownership,
+  interfaces, dependencies, independent work and combined verification.
+- `ambiguous` means at least two materially different valid outcomes. Record
+  the decision as one concrete question with consequences. Technical facts
+  that can be inspected are not user decisions.
 
-Perform bounded codebase discovery before selecting a pipeline. Treat questions answerable from project instructions, source, tests, manifests, or available ticket evidence as research, not human ambiguity. Size or file count alone is not ambiguity.
+A manual controller handles design dialogue and independent design review.
+Delegating details does not approve the result. Present the exact numbered
+document before answering the human step. A declined or changed document
+cannot advance. A background run uses `--origin dispatch` and records
+`clarify` for its caller. Resume with the answer in a fresh run of the same
+task after rechecking current facts. No profile or origin implies a grant.
 
-High ambiguity exists only when an unresolved decision could materially change requested scope or acceptance criteria, system boundaries or architecture, public interfaces or compatibility, persistent data shape or migration behavior, or security, privacy, authorization, or destructive behavior. Record each signal and its supporting evidence.
-
-## Select and Preserve a Pipeline
-
-For low ambiguity, select `writing-plans` followed by `continuous-driven-development`; the normalized assignment and manifest are the authorized specification. For high ambiguity, select `brainstorming`, then `writing-plans`, then `subagent-driven-development`; `brainstorming` resolves material decisions and supplies the approved design.
-
-Record one selected pipeline in the routing manifest snapshot. Keep it immutable unless new evidence invalidates its recorded predicate. A correction requires a successor snapshot that names the invalidated evidence, replacement evidence, and replacement route; do not drift informally between routes.
-
-## Goal Completion Gate
-
-Mark an active Goal complete only when every requirement is satisfied, relevant fresh verification passes, intended changes are committed when usable commit capability exists or their local state is explicitly recorded when it does not, finishing has produced its outcome with optional publication either completed or recorded unavailable, and a terminal manifest exists. A correctness blocker leaves the Goal incomplete or blocked according to the host lifecycle contract.
+The worker fixes failed checks or confirmed findings. Limit to three attempts
+then return the residual blocker. A scope, base or requirement change requires
+fresh intake and affected checks. Only the exact previously recorded passing
+result of the same task and copy can be proposed via `--reuse-review` with
+the absolute numbered review file. Revalidate it against current evidence.
+Otherwise obtain a new independent assessment before discussion.

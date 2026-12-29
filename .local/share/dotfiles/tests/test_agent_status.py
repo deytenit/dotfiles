@@ -19,7 +19,7 @@ spec.loader.exec_module(bridge)
 class AgentStatusTest(unittest.TestCase):
     def publish(self, pane_id, event, *, plugin_loaded=True):
         tabs = [
-            {"tab_id": 0, "name": "direct-modules (a)", "active": True},
+            {"tab_id": 0, "name": "sample-app (a)", "active": True},
             {"tab_id": 10, "name": "work", "active": False},
         ]
         panes = [

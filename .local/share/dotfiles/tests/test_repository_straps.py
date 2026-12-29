@@ -45,26 +45,45 @@ class RepositoryStrapsTest(unittest.TestCase):
         self.assertEqual(len([item for item in linux if item.name == "Rofi"]), 1)
         self.assertNotIn("Rofi", {item.name for item in darwin})
         self.assertFalse(any(re.search(r"strap@|\.strap$", path.name) for path in ROOT.rglob("*")))
-        harness = {item.name: item for item in linux if item.category == "Agent Harness"}
-        self.assertEqual(set(harness), {"OpenCode", "Shared skills", "Shared instructions", "Codex agents", "Codex status hooks", "Gemini agents", "Joplin integration", "Codex configuration"})
-        skills = ROOT / ".config/opencode/skills"
-        skill_entries = {
-            Path("_shared/artifact-policy.md"),
-            Path("_shared/agent-workflow.md"),
-            *(path.relative_to(skills) for path in skills.iterdir() if path.is_dir() and path.name != "_shared"),
-        }
-        skill_targets = (
-            home / ".config/opencode/skills",
-            home / ".agents/skills",
-            home / ".claude/skills",
-            home / ".gemini/config/skills",
-            home / ".cursor/skills",
-        )
-        self.assertEqual(
-            {op.target.as_posix() for op in harness["Shared skills"].file_operations},
-            {str(target / entry) for target in skill_targets for entry in skill_entries},
-        )
-        self.assertEqual({op.target.as_posix() for op in harness["Shared instructions"].file_operations}, {str(home / ".config/opencode/AGENTS.md"), str(home / ".codex/AGENTS.md"), str(home / ".claude/CLAUDE.md"), str(home / ".gemini/GEMINI.md")})
+
+    def test_agent_harness_links_and_instruction_copies(self):
+        for platform in ("linux", "darwin"):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory) / "home"
+                home.mkdir()
+                straps = discover_straps(ROOT, home=home, platform_name=platform)
+                harness = {item.name: item for item in straps if item.category == "Agent Harness"}
+                if platform == "linux":
+                    self.assertEqual(set(harness), {
+                        "OpenCode", "Shared skills", "Shared instructions", "Codex agents",
+                        "Codex status hooks", "Gemini agents", "Joplin integration", "Codex configuration",
+                    })
+                skills = ROOT / ".config/opencode/skills"
+                commands = {
+                    "author", "debug", "deliver", "design", "dispatch", "grill", "handoff",
+                    "implement", "learn", "plan", "refine", "research", "review", "ru-text",
+                    "setup", "solve", "to-questionnaire", "vibe-review",
+                }
+                shared = {"_shared/" + name for name in (
+                    "artifact-policy.md", "agent-workflow.md", "profiles.py", "state.py",
+                )}
+                targets = (".config/opencode/skills", ".agents/skills", ".claude/skills",
+                           ".gemini/config/skills", ".cursor/skills")
+                links = harness["Shared skills"].file_operations
+                self.assertEqual(len(links), len(targets) * len(commands | shared))
+                self.assertEqual(
+                    {(op.source, op.target, op.kind.value) for op in links},
+                    {(skills / entry, home / target / entry, "link")
+                     for target in targets for entry in commands | shared},
+                )
+                copies = harness["Shared instructions"].file_operations
+                self.assertEqual(len(copies), 4)
+                self.assertEqual(
+                    {(op.source, op.target, op.kind.value, op.force) for op in copies},
+                    {(skills.parent / "AGENTS.md", home / target, "copy", True) for target in (
+                        ".config/opencode/AGENTS.md", ".codex/AGENTS.md", ".claude/CLAUDE.md", ".gemini/GEMINI.md",
+                    )},
+                )
 
 
 if __name__ == "__main__": unittest.main()

@@ -1,78 +1,24 @@
-# Solve Run Manifest v1
+# Private run and recovery
 
-Write every snapshot as Markdown with this exact heading and these sections in this order:
+- Solve authorization comes from the current request or separately authorized
+  automation. `request.json` pins the assignment, original project, profile,
+  task, source, origin, working copy, mode, target, expected tip and grants.
+  The start inputs include its digest. Workers cannot replace the request.
+- Branch-name derivation belongs in `requirements.md` with the observed base,
+  isolation proof and any existing work. Use the project convention. Recheck
+  the actual target and safety immediately before every authorized write.
+- Terminal result lives in numbered `manifest.json` with the run and task IDs,
+  origin, profile, copy, request digest, grants, outcome, detail, artifact
+  paths and available delivery, PR and revision fields. `verified` covers
+  checked local work or a confirmed push. Only a read-back private draft
+  yields `draft_confirmed`. `blocked` includes uncertain delivery. For
+  `clarify`, return the saved question to the caller. The task summary links
+  the result and preserves existing text.
 
-```text
-# Solve Run Manifest v1
-
-## Identity
-- Run ID
-- Created at
-- Stage
-- Predecessor
-- Solve authorization
-
-## Assignment
-- Original input
-- Input kind
-- Canonical ticket
-- Normalized objective
-- Requirements sources
-- Acceptance criteria
-- Verification surfaces
-
-## Environment
-- Project root
-- Instruction paths
-- State-management capability
-- Issue capability
-- Remote capability
-- Review capability
-- Semantic base
-- Base evidence
-- Task workspace
-- Workspace provenance
-- Branch-name derivation
-- Remote expected tip
-
-## Routing
-- Ambiguity signals
-- Selected pipeline
-- Routing evidence
-
-## Artifacts
-- Controller state
-- Design
-- Plan
-- Execution evidence
-- Review evidence
-- Finishing outcome
-
-## Delivery
-- Mode
-- Commits
-- Synchronization
-- Review request
-- Limitations
-
-## Continuation
-- Next action
-- Goal completion eligible
-- Terminal result
-```
-
-## Snapshot Rules
-
-Write snapshots through the shared artifact policy. Use one stable Run ID for a lineage. Every successor repeats the complete current state, names exactly one predecessor by absolute path, and never overwrites a predecessor. Use `unavailable:` followed by the factual reason for an unknown optional value; do not omit it.
-
-Use these lifecycle stages: `intake`, `preserved`, `provisioned`, `routed`, `designed`, `planned`, `executed`, `reviewed`, `finalized`, and `blocked`. Terminal states are `complete`, `locally-complete`, and `blocked`.
-
-Treat multiple successors that name one predecessor as a lineage conflict. Reconcile it from current environment evidence and write the resolved successor; if safe identity cannot be established, record a blocked snapshot.
-
-## Handoff Paths
-
-Carry the latest manifest snapshot and, when available, the authoritative assignment or approved design and current plan as absolute paths. Every solve-controlled return includes the current manifest path, its artifact path, and concise evidence or blocker.
-
-The Controller state field links the latest compact recovery snapshot: accepted decisions and approvals, task index and statuses, evidence references, blockers and next action. Keep detailed worker material in its own artifacts. Only the controller advances manifest lineage.
-
-For a legacy v1 manifest lacking Controller state, read that field as `unavailable: not yet recorded`. Restore from its existing artifact and continuation fields, then add the new reference in the next controller-owned snapshot; preserve the original snapshot.
+Use the same run path after a restart. Read engine state, task ownership,
+the last receipt, current permissions and actual local and remote state.
+Reconcile an interrupted operation read-only before acknowledging the
+outstanding step. When success is confirmed, supply the matching reply and
+use the separate readback step. Do not retry an uncertain operation. If
+reconciliation fails, record the uncertainty and leave further writes
+blocked. Never edit engine history, steal ownership or invent success.

@@ -24,7 +24,7 @@ tribute to the works that inspired this project.
 7. **Максим Ильяхов «Ясно, понятно»** (2019) — advanced info-style: text structure, persuasion, visual-textual integration — [buy: book.glvrd.ru](https://book.glvrd.ru)
 8. **Редполитика Т–Ж** (2017–present, 56+ pages) — tone of voice, formatting, numbers, business writing standards — [journal.tinkoff.ru/manual/](https://journal.tinkoff.ru/manual/)
 9. **Контур — Гайды** (2020–present) — UX writing for B2B software: interface text, errors, onboarding — [guides.kontur.ru](https://guides.kontur.ru)
-10. **Yandex — Gravity UI** (2023–present) — design system with content guidelines for Russian UI text — [gravity-ui.com](https://gravity-ui.com)
+10. **Gravity UI** (2023–present) — design system with content guidelines for Russian UI text — [gravity-ui.com](https://gravity-ui.com)
 
 ## Support — Writing and Language
 

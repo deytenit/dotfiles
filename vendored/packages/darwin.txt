@@ -11,6 +11,7 @@ fzf
 gcc
 gcc@13
 git-lfs
+gitea-cli
 gnu-sed
 go
 hub
@@ -22,8 +23,6 @@ mysql-client@8.0
 neovim
 oxipng
 python@3.13
-python@3.14
-rclone
 restic
 ripgrep
 ruby@3.3

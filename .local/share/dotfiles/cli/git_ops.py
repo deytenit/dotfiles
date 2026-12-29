@@ -112,7 +112,7 @@ class GitRepository:
             cwd=self.repo_root
         )
     
-    def push(self, remote='origin', branch=None, force=False):
+    def push(self, remote='origin', branch=None, force=False, revision=None):
         """
         Push changes to remote.
         
@@ -120,6 +120,7 @@ class GitRepository:
             remote (str): Remote name (default: 'origin')
             branch (str): Branch name (default: 'origin')
             force (bool): Use --force-with-lease if True
+            revision (str): Push only this checked commit when provided
         """
         if branch is None:
             branch = self.get_current_branch()
@@ -127,7 +128,8 @@ class GitRepository:
         cmd = ['git', 'push']
         if force:
             cmd.append('--force-with-lease')
-        cmd.extend([remote, branch])
+        target = f"{revision}:refs/heads/{branch}" if revision else branch
+        cmd.extend([remote, target])
         
         subprocess.run(cmd, check=True, cwd=self.repo_root)
     
